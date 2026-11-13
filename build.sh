@@ -13,12 +13,14 @@ for f in "$FOUNDATION" "$PRACTITIONER"; do
   if grep -qi '</script' "$f"; then echo "Unsafe '</script' found in $f" >&2; exit 1; fi
 done
 
-cat "$DIR/template_head.html" > "$OUT"
-printf 'var pools = {\n"foundation":\n' >> "$OUT"
-cat "$FOUNDATION" >> "$OUT"
-printf ',\n"practitioner":\n' >> "$OUT"
-cat "$PRACTITIONER" >> "$OUT"
-printf '\n};\n' >> "$OUT"
-cat "$DIR/template_app.html" >> "$OUT"
+{
+  cat "$DIR/template_head.html"
+  printf 'var pools = {\n"foundation":\n'
+  cat "$FOUNDATION"
+  printf ',\n"practitioner":\n'
+  cat "$PRACTITIONER"
+  printf '\n};\n'
+  cat "$DIR/template_app.html"
+} > "$OUT"
 
 echo "Built: $OUT ($(wc -c < "$OUT") bytes)"
