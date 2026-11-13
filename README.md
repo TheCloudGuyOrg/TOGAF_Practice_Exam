@@ -8,6 +8,10 @@ get instant feedback plus a review of every missed question at the end.
 
 Open `index.html` in any modern browser. No server, install, or network connection is needed.
 
+The exam is also published with GitLab Pages (behind Midway) on every push to `main`; see
+Deploy → Pages in this project for the URL. `.gitlab-ci.yml` copies the committed `index.html`,
+so run `./build.sh` and commit before pushing question changes.
+
 | Exam | Questions in pool | Real exam format | Pass mark |
 |---|---|---|---|
 | Foundation (OGEA-101) | 204 | 40 questions, 60 minutes, closed book | 60% |
