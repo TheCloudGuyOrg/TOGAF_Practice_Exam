@@ -1,0 +1,604 @@
+[
+  {
+    "id": "P001",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: A regional insurer has started Phase B. Executives want to know \"where should we invest to improve claims customer experience?\" The architecture team has a 120-item list mixing process names (\"Validate Claim Form\"), department names (\"Claims Ops Team B\"), and applications (\"ClaimsPro\"). Stakeholders find it confusing. What is the best next step?",
+    "answers": [
+      "Publish the list as the Business Capabilities catalog and start heat mapping it immediately.",
+      "Replace the list with a detailed BPMN model of every claims process so investment needs are obvious.",
+      "Ask each department head to submit the capabilities they own, and use the organization chart as the capability map.",
+      "Rationalize the list into true business capabilities (noun-based, what-not-how, tested against people/process/information/tool enablers), structure it by stratification and leveling, then map capabilities to the \"Settle Claim\" value stream stages and heat map them."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P002",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: A retailer's CEO announces a shift from store-based sales to a subscription and marketplace model. The EA team is asked to start a new ADM cycle. Stakeholders disagree on what \"the new business\" is. Which approach is best in Phase A?",
+    "answers": [
+      "Begin Phase D to select an e-commerce platform so the business can see something concrete.",
+      "Skip Phase A and go straight to a detailed Baseline Business Architecture to understand the current stores.",
+      "Draft Architecture Principles for marketplace technology and request Architecture Board approval.",
+      "Use the business model framework to describe current and target business models with executives, then derive the impacted value streams and capabilities to shape the Architecture Vision and Statement of Architecture Work."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P003",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: A public agency wants to understand why requirements for a new citizen-benefits portal keep changing. Workshops so far have produced feature wish-lists from IT. Business owners haven't articulated the problem or outcomes. What is the best recommendation?",
+    "answers": [
+      "Freeze the requirements baseline and proceed to development.",
+      "Ask the vendor to prototype the portal and let users react.",
+      "Run a Business Scenario: identify and rank the problem, describe the environment, set SMART desired outcomes, identify human and computer actors, iterate Plan–Gather–Analyze–Document–Review with buy-side and supply-side participants until fit for purpose, and feed requirements into Requirements Management.",
+      "Commission a lean value-stream analysis of the existing call center to remove waste."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P004",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: A bank's data team proposes jumping directly to a physical data model for a new \"single customer view\". Business stakeholders can't agree on what \"customer\", \"party\", and \"account holder\" mean. What should the architect do first?",
+    "answers": [
+      "Build the physical data model; definitions will emerge during testing.",
+      "Develop an Information Map in Phase B to agree the key business information concepts, their meaning, and relationships, cross-mapped to capabilities and value streams, then hand off to Phase C for conceptual/logical data models.",
+      "Buy an MDM product and adopt its built-in data model as the definition.",
+      "Use the organization chart to determine which department owns the customer definition."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P005",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: A manufacturer has a capability map and value streams. \"Order Fulfilment\" appears in three value streams (B2B orders, e-commerce, spare parts) and is realized very differently in each — different applications and teams. Planners keep double-counting investment. Which is the best technique?",
+    "answers": [
+      "Merge the three into one capability and ignore the differences.",
+      "Create three separate capabilities named after each business unit.",
+      "Model business capability instances per value stream, analyze each instance's gaps (actors, processes, applications, resources), and plan capability increments into the roadmap.",
+      "Remove \"Order Fulfilment\" from the map because it's duplicated."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P006",
+    "correct": 0,
+    "refs": "",
+    "question": "Scenario: A logistics company appoints a new head of EA. The previous EA team produced detailed models nobody used and was disbanded. The CEO says, \"I want architecture that helps me decide the next three-year investment portfolio.\" What should the leader do first?",
+    "answers": [
+      "Define the EA Capability's purpose (here, EA to support Strategy and Portfolio), its business objectives and success measures, its touch-points with the planning and budget cycle, and an organization/governance model — using the Preliminary Phase — before tailoring content and tools.",
+      "Buy an enterprise modelling tool and import all existing models.",
+      "Mandate compliance reviews for every project starting next month.",
+      "Re-hire the previous team and restart the old modelling program."
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "P007",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: Your architecture team routinely gets involved only when projects are about to go live, and is asked to \"sign off compliance\". Projects resent late findings; executives see EA as a blocker. Which diagnosis and remedy is best?",
+    "answers": [
+      "Increase the number of compliance checklists so issues are caught more thoroughly.",
+      "This is the \"jumping to Phase G\" failure pattern — architecture is being used only for governance. Re-engage earlier by aligning EA work to the business and budget cycle, supporting Strategy/Portfolio/Project purposes so constraints are set before solution design.",
+      "Stop doing compliance reviews entirely to improve relationships.",
+      "Escalate every non-compliant project to the CEO."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P008",
+    "correct": 0,
+    "refs": "",
+    "question": "Scenario: The PMO wants architecture work to be planned and reported like other projects. The architects worry PM overhead will slow them down. What is the best approach?",
+    "answers": [
+      "Apply proportionate PRINCE2/PMBOK practices: treat the Request for Architecture Work and Phase A as project start-up and initiation (SoAW as initiation documentation), manage B–F as stages with stage plans and reviews, and close at the end of Phase F with lessons learned.",
+      "Refuse — the ADM already includes everything needed.",
+      "Replace the ADM with PRINCE2 for architecture projects.",
+      "Apply full PMBOK documentation to every architecture task."
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "P009",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: The CIO asks for evidence the EA practice is improving year on year. You've been asked to propose a measurement approach. Which is best?",
+    "answers": [
+      "Count the number of diagrams in the repository each quarter.",
+      "Survey architects on their job satisfaction.",
+      "Adopt or adapt an architecture maturity model (e.g., ACMM-style levels across elements such as business linkage, senior management involvement, governance, and IT investment strategy), run a baseline assessment, set target levels in the Preliminary Phase, and reassess periodically.",
+      "Use the number of projects that passed compliance review as the sole measure."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P010",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: An organization is building a federated EA team. It needs to define roles for people working on the enterprise strategy, on business-unit portfolios, and on individual solutions, and to plan training. What is the best approach?",
+    "answers": [
+      "Give everyone the title \"Enterprise Architect\" to keep it simple.",
+      "Hire only technical specialists, since business skills can be learned on the job.",
+      "Base roles purely on years of experience.",
+      "Define roles aligned to landscape levels — Chief, Enterprise, Segment, and Solution Architects — with skill profiles across categories and target proficiency levels (background → expert) for each role, and use gaps to drive training and hiring."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P011",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: A fintech has 12 product teams working in two-week sprints. Teams duplicate customer onboarding services and integrations are breaking. The CTO fears that \"doing EA\" will slow teams down. What is the best approach?",
+    "answers": [
+      "Pause all product development until a complete Target Architecture is approved.",
+      "Let each team continue independently; agile self-organization will resolve duplication.",
+      "Establish a lightweight strategic/segment architecture (principles, shared capability and platform guardrails, a roadmap of Transition Architectures), then develop capability-level MVAs just-in-time with teams using sprint collaboration patterns (cross-development collaboration), with architecture criteria in the definition of done.",
+      "Appoint an architect to each team to approve every code change."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P012",
+    "correct": 0,
+    "refs": "",
+    "question": "Scenario: A five-person start-up is building its first product. An investor-appointed advisor suggests implementing the full TOGAF governance framework with an Architecture Board and repository. Which response is best aligned with TOGAF in the digital enterprise?",
+    "answers": [
+      "Tailor to the Individual/Founder–Team context: adopt a handful of principles, minimal artifacts (e.g., solution concept, simple value proposition), and consciously manage technical debt; scale up EA services as the company moves to Team of Teams and Enduring Enterprise.",
+      "Agree — governance should be established from day one regardless of size.",
+      "Ignore architecture completely until the company has 500 employees.",
+      "Outsource architecture to a consultancy to produce a full ADD now."
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "P013",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: A hospital group wants to adopt AI-assisted diagnostics. Clinicians are enthusiastic, but there's no executive sponsor, regulatory constraints are unclear, and IT lacks ML operations skills. What should the architect do?",
+    "answers": [
+      "Start a pilot immediately to prove value; deal with sponsorship later.",
+      "Run a digital technology readiness assessment: evaluate foundational (vision, sponsorship, IT capability, culture…), impact (skills, technology maturity, governance & compliance…), and sustaining (value realization, policy & regulations, funding) factors; flag those needing management attention (sponsorship, regulation, skills); feed mitigation into the Architecture Vision and roadmap.",
+      "Tell the clinicians AI is too risky and close the request.",
+      "Proceed straight to Phase D to choose an AI platform."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P014",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: An EA team wants to deliver the Architecture Vision faster for a new product line. Stakeholders are available only in short bursts. Which approach is best?",
+    "answers": [
+      "Write a full 80-page Architecture Vision before showing anything to stakeholders.",
+      "Skip Phase A and start Phase B immediately.",
+      "Use an evolutionary Phase A in sprints — an initial vision increment reviewed in a demo, refined in later sprints, with retrospectives — and keep options open (set-based) until stakeholder feedback narrows them.",
+      "Use the previous product line's vision unchanged."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P015",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: An airline plans to break its monolithic booking system into microservices. Two product teams have already started building services with different databases shared across services, and different logging approaches. Operations is struggling. What should the architect do first?",
+    "answers": [
+      "Let teams continue; emergent architecture will converge.",
+      "In a Preliminary-style iteration, adopt MSA principles (service independence, single responsibility, self-containment — including per-service data ownership) as architecture principles, assess maturity/readiness (DevOps, platform), set a governance and support strategy with an MSA reference architecture, and require explicit waivers for deviations.",
+      "Stop the program and return to the monolith.",
+      "Mandate one shared database for all microservices to simplify operations."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P016",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: During Phase F for an MSA program, the PMO wants a full, fixed plan listing every microservice to be built over two years. What is the best response?",
+    "answers": [
+      "Produce the full list; it's required for Phase F.",
+      "Skip Phase F entirely because agile teams don't need plans.",
+      "Ask each team to estimate every service independently and sum them.",
+      "Plan intentional work packages (e.g., microservices platform, DevOps team formation, key transitions) in the Implementation and Migration Plan, while treating individual service development as emergent within those guardrails, with value and cost reporting to keep stakeholders informed."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P017",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: A bank must deliver (1) a regulatory reporting platform that must work first time, (2) a new mobile feature set in quarterly increments, and (3) a marketing campaign micro-site in two weeks. How should the architect configure building-block selection?",
+    "answers": [
+      "Apply the same full set of artifacts and entities to all three to ensure consistency.",
+      "Treat all three as Rapid to save time.",
+      "Model only physical components for all three since that's what gets deployed.",
+      "Treat (1) as a Robust profile (full context-concept-logical-physical specification and assurance), (2) as Functional (enough logical specification for bounded iterative delivery), and (3) as Rapid (build-first with proportional assurance), using profile checklists to judge deliverables."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P018",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: In Phase B for an MSA initiative, architects are designing services around existing application modules (\"CustomerModule\", \"BillingModule\"). What is the best guidance?",
+    "answers": [
+      "Keep the module boundaries — they're already well understood.",
+      "Let each developer decide service boundaries during coding.",
+      "Create one microservice per database table.",
+      "Decompose business functions to atomic business functions and use those to identify candidate microservices, so services align to business activities rather than legacy modules."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P019",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: A telco has customer data in billing, CRM, and network provisioning systems, with frequent duplicates. Leadership wants a single customer view but cannot tolerate disruption to operational systems this year. Which approach is best?",
+    "answers": [
+      "Implement a centralized MDM hub immediately as the only system of entry for customer data.",
+      "Start with a consolidation-style C-MDM (sources keep their data; a hub consolidates and de-duplicates to build a golden record), define kernel customer data scope and C-MDM principles, and plan Phase F roadmap plateaus evolving toward cooperation.",
+      "Ask each system owner to clean their own data independently.",
+      "Replace all three systems with a single new suite."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P020",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: A data science team spends 60% of its time discovering what data exists and what it means. Different teams define \"active customer\" differently. The CDO asks the architects to help. What should the architects propose?",
+    "answers": [
+      "Buy a data catalog tool and let teams populate it as they wish.",
+      "Issue a memo defining \"active customer\" and move on.",
+      "Architect a Metadata Management capability: strategy & roadmap, governance & measurement (domains, committees, onboarding, quality metrics), a business glossary (agreed definitions, classified for risk), and a data dictionary with lineage — using the Phase B and C guidance and reference models.",
+      "Centralize all data into one database so definitions don't matter."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P021",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: Five business units each run their own BI stack, copying the same source data into separate stores. Reports disagree and costs are rising. Which approach is best for Phase F?",
+    "answers": [
+      "Allow each BU to keep its stack but reconcile reports manually each month.",
+      "Use the BI & Analytics reference model to assess current capabilities, apply principles such as \"Data is Shared\", and plan roadmap steps that consolidate toward a shared, governed BI value chain with compliance controls — sequenced as Transition Architectures.",
+      "Choose the most popular BI tool and mandate it immediately without migration planning.",
+      "Stop all BI until a new platform is built."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P022",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: A retailer's architecture team completed Phases B–D for a new omnichannel platform. Only now has the CISO been invited, and she identifies major data-privacy and access-control gaps, which will delay launch. What should the architecture team change for future cycles?",
+    "answers": [
+      "Keep the sequence but schedule a longer security testing window in Phase G.",
+      "Treat security as a cross-cutting concern from the Preliminary Phase: establish security principles and governance linked to ERM/ISM, include security stakeholders and risk appetite in Phase A, develop security views and classifications in B–D, manage security requirements via Requirements Management, and use compliance reviews in G.",
+      "Create a separate \"security phase\" after Phase D.",
+      "Delegate all security decisions to the vendor."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P023",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: A bank's board wants to compare investment options for fraud controls based on expected financial loss reduction. Which approach does the guide's ecosystem of standards best support?",
+    "answers": [
+      "Rank options by architects' intuition.",
+      "Choose the option with the largest number of controls.",
+      "Use a quantitative risk analysis approach such as Open FAIR to estimate loss exposure for each option, feeding results into Phase E/F prioritization and residual-risk acceptance.",
+      "Postpone until after implementation and measure incidents."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P024",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: An organization commits to halving its digital carbon footprint in five years. The IT strategy team proposes just moving everything to the cloud. What is the best architecture response?",
+    "answers": [
+      "Approve — cloud is always greener.",
+      "Ban new IT projects for five years.",
+      "Offset emissions by buying credits and make no architectural change.",
+      "Build a digital sustainability capability via the ADM: set sustainability principles and KPIs (Preliminary/A), measure baseline impact cradle-to-grave (including devices, data volumes, water, e-waste), evaluate options in B–D (data minimization, application rationalization, device lifespan, hosting energy mix), prioritize work packages by environmental and financial value in E/F, and govern via compliance and monitoring in G/H."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P025",
+    "correct": 3,
+    "refs": "",
+    "question": "Scenario: A national government is merging three agencies. Each has its own capability models with different terms. Ministers want a consolidated view of overlaps within six months. What is the best approach?",
+    "answers": [
+      "Ask each agency to keep its own model and produce a combined spreadsheet.",
+      "Build a new taxonomy from scratch with consultants.",
+      "Start with a Technology Architecture consolidation to reduce data-center costs.",
+      "Use the Government Reference Model taxonomy as a common classification (extended/adapted as needed) to map each agency's capabilities and services, identify overlaps and dependencies, and scope the Architecture Vision and segment architectures."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P026",
+    "correct": 2,
+    "refs": "",
+    "question": "Scenario: A mid-sized manufacturer says, \"We've digitized — all our forms are PDFs now — so we're a digital enterprise.\" The board wants to know what else is needed. What is the best architect response?",
+    "answers": [
+      "Agree — digitization completes digital transformation.",
+      "Recommend buying an ERP upgrade.",
+      "Explain the difference between digitization and digitalization, and use the DBRM's core elements (customer focus, strategic context, business model and ecosystem, operating model, capabilities, digital enablement) to assess gaps and frame a Phase A vision for digital transformation.",
+      "Advise waiting for competitors to move first."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P027",
+    "correct": 1,
+    "refs": "",
+    "question": "Scenario: An architecture team copies an industry reference model verbatim into its repository as its Target Business Architecture. What is the main problem, and the best fix?",
+    "answers": [
+      "No problem — reference models are designed to be used verbatim.",
+      "Reference models are generic starting points; the team should store the model in the Reference Library, then tailor/extend it to the organization's strategy, drivers, and stakeholders in Phases A–B to create an Organization-Specific Architecture.",
+      "Reference models should only be used in Phase D.",
+      "The team should have used two reference models."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P028",
+    "correct": 2,
+    "refs": "",
+    "question": "Granite Bank is a commercial bank that is under pressure from its CIO to reduce the cost and operational risk created by a sprawl of inconsistent technologies that have accumulated across autonomous delivery teams. At the same time, the CIO is adamant that the organization must remain able to adopt promising new technologies quickly, because innovation is a competitive differentiator. Phases A through C are complete and approved, and the engagement is in Phase D, developing the Technology Architecture.\n\nSome delivery teams fear that standardization will be used to forbid any new technology, while infrastructure leaders fear that unrestricted choice will keep costs and risk high. The architect must reconcile these positions in the Technology Architecture.\n\nWhat is the most appropriate way for the architect to proceed?",
+    "answers": [
+      "Mandate a single standard technology stack for all teams and all purposes, with no exceptions permitted, in order to maximize consolidation and minimize the cost and risk of sprawl.",
+      "Publish a recommended technology standards catalogue but make it advisory rather than governed, on the assumption that delivery teams will adopt it voluntarily once they see the benefits.",
+      "Define a Target Technology Architecture with a standards catalogue (technology portfolio) covering preferred platforms and services; perform a gap analysis against the baseline; and establish a governed dispensation process through which teams can adopt non-standard or emerging technologies where there is a justified, time-bound business case, with conditions and review.",
+      "Allow every team to continue selecting any technology it prefers, with no standards at all, so that the organization's ability to innovate quickly is fully preserved."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P029",
+    "correct": 1,
+    "refs": "",
+    "question": "Cobalt Energy is an energy utility that has been operating its current architecture stably for some time since go-live, with Phase H change management in place to monitor it. The executive team now decides to enter an entirely new, heavily regulated product line that the current architecture was never designed to support: it brings new compliance obligations, new external partners, new data, and new end-to-end processes. A change request capturing this decision has been submitted to the Architecture Board.\n\nSome board members want to treat it as a routine change to be absorbed into business-as-usual maintenance, while the sponsor wants clarity on what governance path the change should follow.\n\nHow should the architect advise the Architecture Board to handle this change?",
+    "answers": [
+      "Log the change request in the architecture backlog and defer any assessment of it until the next scheduled annual architecture review, so that it can be considered alongside other accumulated changes.",
+      "Assess the change against the established change-management criteria and classify it; recognise that, because it requires new capabilities, processes, partners, and compliance that the current architecture cannot accommodate, it is a major (re-architecting) change; and recommend initiating a new iteration of the ADM, beginning with a fresh Architecture Vision scoped to the new product line.",
+      "Direct that the change be implemented straight into production to meet the executive's timeline, and document the architectural impact retrospectively once the new product line is live.",
+      "Classify the change as Incremental and update the affected portions of the existing architecture in place, on the basis that the new product line can be modelled as additional capabilities, processes and data inside the current architecture."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P030",
+    "correct": 2,
+    "refs": "",
+    "question": "Aurora Group is a diversified conglomerate that is undertaking a major transformation of a core regulated service. A key external regulator has signalled, informally, that it is concerned the transformation could inadvertently weaken several controls on which its supervision depends. The sponsoring executive, conscious of competitive pressure, is anxious to move quickly and is inclined to treat the regulator as a downstream approval rather than an active stakeholder. The engagement is in Phase A.\n\nThe architect judges that the regulator's concerns, if not addressed early, could later force expensive redesign or even block go-live.\n\nWhat is the best way for the architect to handle the regulator?",
+    "answers": [
+      "Record the regulator's concern in the engagement risk log and proceed at pace, planning to retrofit any controls the regulator insists upon during the testing phase.",
+      "Add the regulator to the Stakeholder Map at low engagement level and brief the regulator only at major milestones, so that the regulator is formally included but the sponsor's preferred pace is not slowed.",
+      "Include the regulator explicitly in the Stakeholder Map as a key stakeholder; translate its concerns about the controls into architecture requirements and constraints; address them within the Architecture Vision and the relevant architecture views; and engage the regulator appropriately through the Communications Plan so that its concerns are understood and demonstrably met.",
+      "Exclude the regulator from active engagement during the architecture work, so that the sponsor's desire for speed is not compromised, and deal with the regulator only at final approval."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P031",
+    "correct": 1,
+    "refs": "",
+    "question": "Vertex Pharma is a pharmaceutical company that has set a strategic goal to become the most responsive provider in its market, but its leadership team is presenting the Enterprise Architecture function with a long and growing list of proposed technology projects. The Preliminary Phase and Phase A are complete, an Architecture Vision has been agreed and approved, and the engagement has now entered Phase B. There is, however, no shared, structured view of which business capabilities are weak, which capabilities most directly enable the strategic goal, or how the proposed projects relate to one another.\n\nThe sponsor is keen to show early momentum and several executives are lobbying for their preferred projects to be funded first. The architect is concerned that funding projects in this way, without a capability view, will spread investment thinly and fail to move the strategic goal.\n\nAccording to TOGAF best practice for Phase B, what should the architect do?",
+    "answers": [
+      "Build a draft capability map and use it to advise the sponsor informally; let the sponsor pick which executive's project to fund first, then retro-fit the chosen project into the capability view so progress is not delayed.",
+      "Develop a Business Architecture centred on a business capability map; assess current versus target maturity for each capability (for example using a heat map); trace capabilities to the strategic goal and to the value streams they support; and use prioritized capability increments to shape, sequence, and justify the project portfolio so that investment is directed at the capabilities that most move the goal.",
+      "Defer Business Architecture work and begin instead with the enterprise data platform, on the grounds that data underpins every capability and that establishing it first will accelerate all subsequent projects.",
+      "Take the executives' proposed project list and prioritize it primarily by estimated cost and speed of delivery, so that visible results can be delivered quickly and momentum maintained, recording the strategic goal as context."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P032",
+    "correct": 3,
+    "refs": "",
+    "question": "Helix Robotics is an industrial robotics company that is a highly regulated organization adopting the TOGAF Standard for Enterprise Architecture for the first time. It delivers software through autonomous agile teams, already mandates an industry reference model for parts of its domain, and has a leadership team that is openly wary of anything it perceives as heavyweight, document-driven process. The engagement is at the very beginning, in the Preliminary Phase.\n\nThe architect must establish an Architecture Capability that will be credible to regulators, acceptable to agile delivery teams, and respectful of the existing reference model, without triggering the leadership's resistance to bureaucracy.\n\nHow should the architect approach the Preliminary Phase?",
+    "answers": [
+      "Skip most of the Preliminary Phase and begin directly at the Architecture Vision, deferring decisions about tailoring, principles, and governance until specific problems actually arise in the engagement.",
+      "Run a textbook Preliminary Phase exactly as the Standard describes, producing every recommended artifact and deliverable in full, and ask the delivery teams to comply with the resulting governance once it is published.",
+      "Adopt the full ADM and produce every deliverable and artifact exactly as documented in the Standard, without any tailoring, to ensure nothing is missed.",
+      "Use the Preliminary Phase to establish the Architecture Capability and tailor the ADM to the organization's regulatory and agile delivery context; integrate the existing industry reference model into the Enterprise Continuum; select the architecture principles, artifacts, and deliverables that add value in this context; and put proportionate Architecture Governance in place to manage the tailored method."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P033",
+    "correct": 0,
+    "refs": "",
+    "question": "Sentinel Bank is a bank that is partway through delivering an approved architecture and is governing implementation under an Architecture Contract that commits the delivery team to the mandated enterprise integration pattern. During a compliance review, the architect finds that the delivery team has deviated from that pattern for performance reasons and, in doing so, has introduced undocumented point-to-point coupling between two services. Phases A through F are complete and approved, and the engagement is in Phase G.\n\nThe delivery team is under intense schedule pressure and wants to proceed to go-live imminently, arguing that the deviation works and that revisiting it now will jeopardize the date.\n\nWhat is the best response from the architect?",
+    "answers": [
+      "Complete the compliance review and formally document the non-conformance against the Architecture Contract and the enterprise pattern; assess the risk and impact of the undocumented coupling; and require either remediation to conformance or a formal, time-bound dispensation with explicit conditions and a remediation plan, before authorizing go-live.",
+      "Direct the delivery team to immediately rebuild the integration to conform to the mandated pattern, without first assessing the justification, the risk, or the cost and schedule impact of doing so.",
+      "Informally approve the deviation so that the go-live date is protected, intending to document the non-conformance and any conditions afterwards if time permits.",
+      "Allow the deviation to proceed to go-live, then immediately raise a formal dispensation request after go-live so the non-conformance is recorded against the Architecture Contract and a remediation plan is tracked through governance."
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "P034",
+    "correct": 2,
+    "refs": "",
+    "question": "MeridianFreight is a global logistics firm that is a financial services organization whose customer information is duplicated and inconsistent across more than a dozen applications, each holding its own copy with subtly different definitions. This has produced contradictory regulatory and management reports, and a recent audit raised a finding about data quality and ownership. Phases A and B are complete and approved, and the engagement is now in Phase C, addressing the Data Architecture.\n\nThe programme sponsor wants a credible remediation approach that will satisfy the auditors and improve reporting reliability, and has asked the architect specifically how the Data Architecture should address the duplication and inconsistency at its root.\n\nWhich of the following is the best course of action for the architect?",
+    "answers": [
+      "Define authoritative sources and common definitions for the highest-impact data entities only, and leave the rest of the duplicated and inconsistent data to be tidied opportunistically by individual application projects over time.",
+      "Procure and stand up a new enterprise data lake and load all existing data into it as-is, so that a single physical store exists, deferring decisions about common definitions, ownership, and authoritative sources until after the lake is operational.",
+      "Develop the Target Data Architecture that defines authoritative (master) sources for key data entities, assigns clear data ownership and stewardship, and establishes common definitions and data standards; perform a gap analysis against the baseline; and define candidate roadmap components to consolidate sources and improve data quality, coordinating with data governance.",
+      "Allow each application to retain its own data model and instead build a reconciliation layer that aligns the divergent data only at the point reports are produced."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P035",
+    "correct": 2,
+    "refs": "",
+    "question": "Delta Foods is a food producer that maintains a well-populated Architecture Repository and Enterprise Continuum that includes a governed, reusable identity and access-management capability, expressed as an Architecture Building Block with a corresponding Solution Building Block that has already been proven in production. A newly formed product team, working at speed, proposes to design and build a bespoke customer-authentication service from scratch; the team is unaware that the governed, reusable asset already exists.\n\nThe product team's lead argues that building their own service will be faster than learning and adopting an existing asset, and the team's delivery manager is reluctant to add any dependency that might slow them down.\n\nWhat should the architect do?",
+    "answers": [
+      "Allow the product team to build their bespoke authentication service, but require them to register it in the Architecture Repository afterwards so that it becomes a reusable asset for future teams.",
+      "Direct the team to the existing ABB and SBB and ask them to extend the existing Solution Building Block with whatever capability they feel is missing, without requiring a formal dispensation or governance assessment for the extension.",
+      "Direct the team to the governed Architecture Building Block and its proven Solution Building Block in the repository; require its adoption as the default; and, where the team can demonstrate a genuine capability gap, route that gap through the governance process as a formal, justified dispensation before any bespoke build is sanctioned.",
+      "Approve the bespoke build without further analysis, on the basis that the product team's delivery speed and autonomy are the most important considerations."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P036",
+    "correct": 1,
+    "refs": "",
+    "question": "Astra Manufacturing is a manufacturer that has a single Architecture Board that, by current policy, must approve every architecture-related decision regardless of size. As the volume of change has grown, the board has become a bottleneck: trivial decisions queue for weeks, and, paradoxically, genuinely significant architecture decisions are being rushed through with little scrutiny because of the backlog. Delivery teams are increasingly frustrated and some have begun making decisions quietly without consulting the board at all.\n\nThe sponsor has asked the architect to recommend how governance should be reshaped so that it remains effective without strangling delivery.\n\nWhat should the architect recommend?",
+    "answers": [
+      "Disband the Architecture Board entirely so that no architecture decision is ever delayed by governance again.",
+      "Introduce proportionate, risk-based governance: define clear criteria so that low-impact decisions are delegated or handled through a streamlined/standing-delegation route, while the Architecture Board reserves its attention for high-impact decisions — preserving accountability, traceability, and the ability to escalate.",
+      "Keep the existing rule that the Architecture Board reviews every decision but increase the Board's meeting frequency and add additional members to clear the backlog more quickly.",
+      "Retain the existing policy that the Architecture Board must approve every decision however small, on the grounds that universal approval is the only way to guarantee consistency."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P037",
+    "correct": 2,
+    "refs": "",
+    "question": "Pinecone Insurance is an insurer that is rationalizing the applications that support a core, end-to-end business process. Several stakeholder groups have each independently proposed a different SaaS product, and on inspection each product covers only part of the overall process while overlapping substantially with the others. Left unmanaged, this would create significant functional overlap, duplicated licence cost, and a tangle of integrations. Phases A and B are complete and approved, and the engagement is in Phase C addressing the Application Architecture.\n\nEach stakeholder group is lobbying for its preferred product and the sponsor is keen to avoid a political battle, but is also worried about overlap and integration cost.\n\nWhat should the architect do?",
+    "answers": [
+      "Approve all of the proposed SaaS products so that every stakeholder group's preference is satisfied and the political battle is avoided.",
+      "Select, for each individual function in the process, whichever proposed product is cheapest, regardless of how much the chosen products overlap or how they will integrate.",
+      "Develop the Target Application Architecture and target application portfolio; map each proposed SaaS product to the logical application components and business capabilities required by the end-to-end process; identify the overlaps and gaps explicitly; and recommend a rationalized set of applications that covers the process with minimal duplication and integration complexity.",
+      "Develop the Target Application Architecture, map proposed products onto it, and recommend the single SaaS product that covers the largest share of the end-to-end process; allow that product to be extended over time to cover the remaining functions."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "P038",
+    "correct": 0,
+    "refs": "",
+    "question": "Brightside Bank is a retail bank that has a CFO who, having seen previous transformation budgets overrun with little demonstrable benefit, is now challenging the Enterprise Architecture function to show, for each proposed investment, exactly how it ties to measurable business value. The engagement is in Phase B, an Architecture Vision is agreed, and a portfolio of candidate investments is being shaped.\n\nThe CFO has made clear that 'trust us, architecture adds value' will not be accepted, and that funding will follow only those investments with a credible, traceable value case.\n\nHow should the architect respond to the CFO's challenge?",
+    "answers": [
+      "Use the Business Architecture — specifically value streams and business capabilities — to trace each proposed investment to the capabilities it improves and the value-stream stages and business outcomes it enables, giving the CFO a clear, evidenced line of sight from strategy through capability to measurable benefit.",
+      "Explain to the CFO that the value of enterprise architecture is inherently intangible and therefore cannot reasonably be tied to individual investments.",
+      "Provide the CFO with a detailed list of the technology features and components that the programme will deliver, and present that feature list as the value case for the investment.",
+      "Provide the CFO with a list of the business capabilities the programme will affect, but stop short of tying each proposed investment to the specific capabilities, value-stream stages and outcomes it improves."
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "P039",
+    "correct": 1,
+    "refs": "",
+    "question": "Orion Media is a media organization that has grown through a series of acquisitions and now operates three regional order-management systems, each with its own data model, release calendar, and operational team. The Board has approved a strategic objective to consolidate onto a single global platform within two years in order to reduce operating cost, improve cross-region reporting, and provide a consistent customer experience. The Enterprise Architecture function has been engaged and an experienced architect has been appointed to lead the engagement. The Preliminary Phase is complete: the Architecture Capability, governance framework, and tailored Architecture Development Method are established, and a Request for Architecture Work has been received from the sponsoring executive.\n\nDuring early Phase A activity, the architect discovers that the three regional operations directors each report against different, partly conflicting performance metrics, and that two of them publicly doubt that a single platform can serve the regulatory and service-level differences of their regions. The sponsoring executive is supportive but is under pressure to present a credible go/no-go recommendation to the Board within a few weeks and has asked the architect to keep the engagement moving quickly.\n\nRecommended by the TOGAF Standard, which of the following describes the best way for the architect to proceed?",
+    "answers": [
+      "Record the conflicting metrics and the directors' objections as risks and requirements in the Architecture Requirements Specification so they are traceable, then proceed to develop the Target Architecture and rely on the Architecture Board and the governance process to reconcile the metrics with the directors at a later review.",
+      "Develop a Stakeholder Map that identifies the regional directors and the sponsor together with their concerns, drivers, and the metrics they are measured against; work with them to reconcile the conflicting metrics into an agreed, measurable set of value propositions and KPIs within the Architecture Vision; document the agreed scope, constraints, and risks; and obtain sponsor approval of the Statement of Architecture Work before committing to detailed Business, Data, Application, or Technology work.",
+      "Recommend to the sponsoring executive that the regional operations directors be removed from the decision-making forum for the engagement, on the grounds that their conflicting metrics and skepticism will otherwise delay the go/no-go recommendation the Board has requested.",
+      "Document each regional director's objections and metrics in the Statement of Architecture Work as accepted constraints; then proceed to a Target Architecture that assumes the conflicting metrics will be resolved by the operating model team after architecture work is complete."
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "P040",
+    "correct": 0,
+    "refs": "",
+    "question": "Sentinel Bank is a bank that is a diversified conglomerate made up of several semi-autonomous business units that operate in genuinely different markets, with different regulators, customers, and operating models. Leadership wants the benefits of enterprise architecture — coherence, reuse, and the ability to govern the whole — but a single, uniformly detailed enterprise-wide architecture has already been tried once before and collapsed under its own complexity. The engagement is establishing how architecture work should be organized across the group.\n\nUnit leaders are protective of their autonomy and skeptical of central control, while the group CIO is concerned about duplicated investment and incompatible decisions across units.\n\nWhat should the architect recommend?",
+    "answers": [
+      "Apply architecture partitioning to divide the architecture work along appropriate dimensions (such as breadth, level of detail, and business unit), allowing each unit to develop and govern its own architectures within a shared framework of principles, standards, reference models, and governance that ensures group-level coherence, reuse, and the resolution of conflicts.",
+      "Allow each business unit to develop architecture entirely independently, with no shared framework, standards, or governance, so that unit autonomy is fully preserved.",
+      "Partition by business unit and let each unit develop its own architecture independently; require the units to share their finished architectures with each other afterwards so that overlap is discovered and discussed at group level after the fact.",
+      "Impose a single, uniformly detailed enterprise architecture identically across every business unit, to guarantee maximum consistency across the group."
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "P041",
+    "correct": 0,
+    "refs": "",
+    "question": "Cobalt Bank is a digital bank that has a track record of treating security as something to be added near the end of delivery. On its last two programmes this 'bolt-on' approach caused significant late rework and produced audit findings about controls that were designed in too late to be effective. The organization is now starting a new customer-facing platform and the CISO and sponsor are jointly determined that security and risk be addressed properly from the outset. Phase A is underway.\n\nSome delivery leaders, remembering past friction, assume that 'security from the outset' simply means an earlier version of the same end-of-project review.\n\nHow should the architect ensure security and risk are handled correctly across the engagement?",
+    "answers": [
+      "Integrate security and risk as first-class concerns throughout the ADM: capture security and risk requirements early in Phase A, reflect and elaborate them consistently across the Business, Data, Application, and Technology Architectures, and govern security compliance during implementation in Phase G — rather than treating security as a single late checkpoint.",
+      "Plan two security checkpoint reviews — one in late Phase B/C and one before go-live — to catch security issues earlier than the previous end-of-programme review.",
+      "Delegate all responsibility for security entirely to the operations team, to be addressed after the platform has been deployed into production.",
+      "Plan a single comprehensive security review to be conducted at the end of the programme, just before go-live, but make it more thorough than on previous programmes."
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "P042",
+    "correct": 3,
+    "refs": "",
+    "question": "NorthBank is a retail bank that has an approved Target Architecture that represents a substantial transformation: the gap between the baseline and the target is large, the full programme is expected to take around eighteen months, and there are significant dependencies between several of the components. The business sponsor has made clear that the organization needs to see early, tangible value rather than waiting until the end of the programme, and the Board will review progress at regular intervals. Phases A through D are complete and approved, and the engagement is now in Phases E and F.\n\nDelivery leaders are debating how to structure the work: some favour delivering everything at once at the end to avoid the complexity of interim states, while others want to grab the single easiest component for a quick win and worry about the rest later.\n\nWhich approach should the architect recommend?",
+    "answers": [
+      "Define a single Transition Architecture covering the lowest-risk components and put their delivery into an Implementation and Migration Plan; defer planning for everything else until that Transition has been delivered.",
+      "Plan a single 'big-bang' cutover to the full Target Architecture at the end of the eighteen months, so that the organization never has to operate or integrate any interim state.",
+      "Identify and deliver only the single easiest component first to give the Board an early visible result, and defer planning and delivery of the remaining, harder components indefinitely until that first piece is complete.",
+      "Define a set of Transition Architectures that describe valuable, coherent intermediate states; group the required changes into work packages; sequence them using value, risk, dependency, and a cost/benefit and risk assessment; and consolidate this into an Architecture Roadmap and Implementation and Migration Plan that is coordinated with portfolio, programme, and project management."
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "P043",
+    "correct": 2,
+    "refs": "",
+    "question": "Cobalt Group is a holding group that is midway through Phase C of an approved engagement when a new regulatory mandate is published that materially affects data retention and lineage. On analysis, the mandate affects not only the in-progress Phase C Data and Application designs but also several deliverables in the Business Architecture that were completed, reviewed, and baselined during Phase B. The engagement uses the central Requirements Management process at the hub of the ADM.\n\nThe delivery team is anxious not to lose time and suggests simply absorbing the new rule into the current Phase C work, on the basis that re-opening Phase B would be disruptive.\n\nWhat is the correct way for the architect to handle the new requirement?",
+    "answers": [
+      "Raise the new mandate through the central Requirements Management process; update the in-progress Phase C deliverables; and schedule the impact assessment on the previously baselined Phase B deliverables as a separate work item to be carried out by the architecture team after the current phase completes.",
+      "Incorporate the new mandate into the in-progress Phase C deliverables only, and treat the previously signed-off Phase B deliverables as fixed so that the baseline is not disturbed.",
+      "Raise the new mandate through the central Requirements Management process; assess its impact across all affected phases; re-open and re-validate the affected Phase B and Phase C deliverables; update the Architecture Requirements Specification; and manage the resulting changes with full traceability and appropriate governance.",
+      "Defer the new mandate until the current Phase C work is finished, and then capture it as a separate follow-on requirement to be addressed in a later piece of work."
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  }
+]

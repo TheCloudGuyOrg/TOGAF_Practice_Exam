@@ -1,0 +1,2858 @@
+[
+  {
+    "id": "F001",
+    "correct": 0,
+    "refs": "",
+    "question": "Which statement best describes the structure of the TOGAF Standard, 10th Edition?",
+    "answers": [
+      "Fundamental Content plus a library of Series Guides",
+      "A single monolithic specification with mandatory appendices",
+      "The ADM plus the ArchiMate® modeling language",
+      "A set of industry reference models with an optional method"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F002",
+    "correct": 0,
+    "refs": "",
+    "question": "Which set lists the four architecture domains commonly accepted in TOGAF?",
+    "answers": [
+      "Business, Data, Application, Technology",
+      "Strategy, Business, Information, Infrastructure",
+      "Business, Information Systems, Security, Technology",
+      "Process, Data, Application, Network"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F003",
+    "correct": 2,
+    "refs": "",
+    "question": "Which TOGAF architecture domains together make up the Information Systems Architectures?",
+    "answers": [
+      "Business and Data",
+      "Application and Technology",
+      "Data and Application",
+      "Data and Technology"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F004",
+    "correct": 1,
+    "refs": "",
+    "question": "What is the relationship between deliverables, artifacts, and building blocks?",
+    "answers": [
+      "Building blocks contain deliverables, which describe artifacts",
+      "Deliverables contain artifacts, which describe building blocks",
+      "Artifacts contain deliverables, which describe building blocks",
+      "They are three names for the same work product at different phases"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F005",
+    "correct": 1,
+    "refs": "",
+    "question": "Which is the best description of an artifact in TOGAF?",
+    "answers": [
+      "A contractually specified work product signed off by stakeholders",
+      "A catalog, matrix, or diagram describing one aspect of an architecture",
+      "A reusable package of functionality implemented by a vendor product",
+      "An entry in the Governance Repository recording a compliance decision"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F006",
+    "correct": 3,
+    "refs": "",
+    "question": "Which abstraction level answers the question \"With what assets will we implement this?\"",
+    "answers": [
+      "Contextual",
+      "Conceptual",
+      "Logical",
+      "Physical"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F007",
+    "correct": 1,
+    "refs": "",
+    "question": "What is a viewpoint?",
+    "answers": [
+      "A representation of a whole system from the perspective of related concerns",
+      "A specification of conventions for constructing and using a view",
+      "A stakeholder's list of requirements",
+      "A diagram produced in Phase A only"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F008",
+    "correct": 0,
+    "refs": "",
+    "question": "Which describes the Enterprise Continuum?",
+    "answers": [
+      "A view of the repository that classifies assets from generic to organization-specific",
+      "The physical database in which all architecture assets are stored",
+      "The sequence of ADM phases from Preliminary to H",
+      "A maturity model for the EA capability"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F009",
+    "correct": 0,
+    "refs": "",
+    "question": "In TOGAF, an \"enterprise\" is best defined as:",
+    "answers": [
+      "Any collection of organizations that share a common set of goals",
+      "A legal entity registered as a corporation",
+      "The IT department and its suppliers",
+      "A business unit with its own profit and loss"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F010",
+    "correct": 3,
+    "refs": "",
+    "question": "What does an Architecture Building Block (ABB) primarily describe?",
+    "answers": [
+      "A specific vendor product chosen for implementation",
+      "A signed contract between architecture and development partners",
+      "A project in the Implementation and Migration Plan",
+      "Required capability, used to shape the specification of solution components"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F011",
+    "correct": 0,
+    "refs": "",
+    "question": "Which statement about the Enterprise Architecture Services described in Part 0 is correct?",
+    "answers": [
+      "They package ADM activities into service categories that meet specific stakeholder needs",
+      "They replace the ADM phases with a service catalog",
+      "They are mandatory and must all be offered by every EA team",
+      "They apply only to Technology Architecture"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F012",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the Open Group vision that TOGAF is intended to support?",
+    "answers": [
+      "Boundaryless Information Flow™",
+      "Zero Trust Architecture",
+      "Continuous Delivery Everywhere",
+      "The Single Source of Truth"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F013",
+    "correct": 1,
+    "refs": "",
+    "question": "Which phase has, as a key objective, obtaining approval for a Statement of Architecture Work?",
+    "answers": [
+      "Preliminary Phase",
+      "Phase A",
+      "Phase E",
+      "Phase F"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F014",
+    "correct": 0,
+    "refs": "",
+    "question": "In which phase are Architecture Principles first defined?",
+    "answers": [
+      "Preliminary Phase",
+      "Phase A",
+      "Phase B",
+      "Requirements Management"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F015",
+    "correct": 0,
+    "refs": "",
+    "question": "Which step comes immediately after \"Define candidate roadmap components\" in Phases B, C, and D?",
+    "answers": [
+      "Resolve impacts across the Architecture Landscape",
+      "Perform gap analysis",
+      "Conduct formal stakeholder review",
+      "Finalize the architecture"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F016",
+    "correct": 1,
+    "refs": "",
+    "question": "Which phase generates the initial complete version of the Architecture Roadmap?",
+    "answers": [
+      "Phase D",
+      "Phase E",
+      "Phase F",
+      "Phase G"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F017",
+    "correct": 1,
+    "refs": "",
+    "question": "Which phase assigns business value to each work package and prioritizes migration projects using cost/benefit assessment?",
+    "answers": [
+      "Phase E",
+      "Phase F",
+      "Phase G",
+      "Phase H"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F018",
+    "correct": 2,
+    "refs": "",
+    "question": "In which phase is the Architecture Contract signed?",
+    "answers": [
+      "Phase A",
+      "Phase F",
+      "Phase G",
+      "Phase H"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F019",
+    "correct": 1,
+    "refs": "",
+    "question": "What is the key output of the Requirements Management process?",
+    "answers": [
+      "Architecture Vision",
+      "Requirements Impact Assessment",
+      "Implementation Governance Model",
+      "Compliance Assessment"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F020",
+    "correct": 1,
+    "refs": "",
+    "question": "A proposed change will affect several stakeholder groups and requires new investment to create new value. How would Phase H typically classify it?",
+    "answers": [
+      "Simplification change",
+      "Re-architecting change",
+      "Incremental change",
+      "Dispensation"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F021",
+    "correct": 0,
+    "refs": "",
+    "question": "Which of the following is NOT one of the four dimensions used to scope an architecture effort?",
+    "answers": [
+      "Budget",
+      "Breadth",
+      "Depth",
+      "Time period"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F022",
+    "correct": 1,
+    "refs": "",
+    "question": "Which statement about Requirements Management is correct?",
+    "answers": [
+      "It is executed once, between Phases D and E",
+      "It is a continuous process that manages requirements flowing into and out of all ADM phases",
+      "It decides the priority of each requirement on behalf of the phases",
+      "It is only used for technology requirements"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F023",
+    "correct": 3,
+    "refs": "",
+    "question": "Which phase's objectives include ensuring that the EA Capability meets current requirements?",
+    "answers": [
+      "Preliminary Phase",
+      "Phase A",
+      "Phase G",
+      "Phase H"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F024",
+    "correct": 2,
+    "refs": "",
+    "question": "In which phase are Transition Architectures first identified?",
+    "answers": [
+      "Phase B",
+      "Phase D",
+      "Phase E",
+      "Phase G"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F025",
+    "correct": 1,
+    "refs": "",
+    "question": "Which deliverable is the primary input that triggers Phase A?",
+    "answers": [
+      "Statement of Architecture Work",
+      "Request for Architecture Work",
+      "Architecture Contract",
+      "Change Request"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F026",
+    "correct": 3,
+    "refs": "",
+    "question": "What is the focus of the Application Architecture part of Phase C?",
+    "answers": [
+      "Selecting vendor products for each application",
+      "Specifying the network and hardware platforms",
+      "Writing the project charters for application development",
+      "Defining the kinds of application systems needed to process data and support the business"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F027",
+    "correct": 2,
+    "refs": "",
+    "question": "In which phase do the Architecture Definition Document and Architecture Requirements Specification become final?",
+    "answers": [
+      "Phase D",
+      "Phase E",
+      "Phase F",
+      "Phase G"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F028",
+    "correct": 2,
+    "refs": "",
+    "question": "Which are the four components of the TOGAF template for an Architecture Principle?",
+    "answers": [
+      "Name, Owner, Statement, Priority",
+      "Statement, Objective, Measure, Target",
+      "Name, Statement, Rationale, Implications",
+      "Name, Description, Scope, Exceptions"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F029",
+    "correct": 0,
+    "refs": "",
+    "question": "Which is NOT one of the five criteria for a good set of Architecture Principles?",
+    "answers": [
+      "Measurable",
+      "Understandable",
+      "Robust",
+      "Stable"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F030",
+    "correct": 1,
+    "refs": "",
+    "question": "Who normally approves Architecture Principles?",
+    "answers": [
+      "The project manager",
+      "The Architecture Board",
+      "The CIO alone",
+      "The development team"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F031",
+    "correct": 3,
+    "refs": "",
+    "question": "A stakeholder has high power but low interest in the architecture. What is the recommended approach?",
+    "answers": [
+      "Key Players — manage closely",
+      "Keep Informed",
+      "Minimal Effort",
+      "Keep Satisfied"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F032",
+    "correct": 2,
+    "refs": "",
+    "question": "In a gap analysis matrix, a Baseline building block that has no corresponding Target building block should be:",
+    "answers": [
+      "Ignored",
+      "Marked as \"New\"",
+      "Investigated as an intended elimination or an accidental omission",
+      "Automatically moved to the Target Architecture"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F033",
+    "correct": 3,
+    "refs": "",
+    "question": "Which degree of information interoperability is characterized by sharing information with common semantics so meaning is preserved?",
+    "answers": [
+      "Degree 1",
+      "Degree 2",
+      "Degree 3",
+      "Degree 4"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F034",
+    "correct": 2,
+    "refs": "",
+    "question": "The Business Transformation Readiness Assessment technique is based on which program?",
+    "answers": [
+      "The US DoC ACMM",
+      "ITIL Service Transition",
+      "The Canadian Government's BTEP",
+      "PRINCE2"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F035",
+    "correct": 1,
+    "refs": "",
+    "question": "In which ADM phase is a business transformation readiness assessment first carried out?",
+    "answers": [
+      "Preliminary Phase",
+      "Phase A",
+      "Phase E",
+      "Phase G"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F036",
+    "correct": 1,
+    "refs": "",
+    "question": "What term describes the risk that remains after mitigation actions have been taken?",
+    "answers": [
+      "Initial risk",
+      "Residual risk",
+      "Inherent risk",
+      "Accepted risk"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F037",
+    "correct": 2,
+    "refs": "",
+    "question": "In which phase is risk monitoring typically conducted as part of governance?",
+    "answers": [
+      "Phase A",
+      "Phase D",
+      "Phase G",
+      "Phase F"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F038",
+    "correct": 0,
+    "refs": "",
+    "question": "In TOGAF, which statement about patterns is correct?",
+    "answers": [
+      "Patterns describe how, when, and why building blocks are used, including trade-offs",
+      "Patterns replace building blocks in the Content Framework",
+      "Patterns are only applicable to software design",
+      "Patterns are mandatory deliverables in Phase B"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F039",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the first part of the Architecture Alternatives and Trade-Offs method?",
+    "answers": [
+      "Define criteria derived from vision, principles, and requirements",
+      "Select the preferred vendor",
+      "Combine all alternatives into one",
+      "Perform gap analysis"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F040",
+    "correct": 2,
+    "refs": "",
+    "question": "Which ADM phases form the Transition Planning iteration cycle?",
+    "answers": [
+      "Preliminary and A",
+      "B, C, and D",
+      "E and F",
+      "G and H"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F041",
+    "correct": 0,
+    "refs": "",
+    "question": "Which iteration cycle groups the Preliminary Phase and Phase A?",
+    "answers": [
+      "Architecture Capability",
+      "Architecture Development",
+      "Transition Planning",
+      "Architecture Governance"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F042",
+    "correct": 3,
+    "refs": "",
+    "question": "Which iteration cycle groups Phases G and H?",
+    "answers": [
+      "Architecture Capability",
+      "Architecture Development",
+      "Transition Planning",
+      "Architecture Governance"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F043",
+    "correct": 3,
+    "refs": "",
+    "question": "An enterprise has a well-understood baseline and broadly agreed high-level target. Which approach is generally most valuable?",
+    "answers": [
+      "Baseline First",
+      "Skip both and go straight to Phase E",
+      "Develop only Transition Architectures",
+      "Target First"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F044",
+    "correct": 0,
+    "refs": "",
+    "question": "Which is the appropriate approach where business units have been highly autonomous and the current state is not well understood?",
+    "answers": [
+      "Baseline First",
+      "Target First",
+      "Implementation-first",
+      "Requirements-first"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F045",
+    "correct": 2,
+    "refs": "",
+    "question": "Which class of architecture engagement provides design governance to change initiatives?",
+    "answers": [
+      "Identification of Required Change",
+      "Definition of Change",
+      "Implementation of Change",
+      "Capability Assessment"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F046",
+    "correct": 2,
+    "refs": "",
+    "question": "Which level of the Architecture Landscape provides an organizing framework for operational and change activity across the whole enterprise over a long horizon?",
+    "answers": [
+      "Segment Architecture",
+      "Capability Architecture",
+      "Strategic Architecture",
+      "Solution Architecture"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F047",
+    "correct": 2,
+    "refs": "",
+    "question": "Which level of architecture is typically used to develop a roadmap for a particular portfolio or program?",
+    "answers": [
+      "Strategic",
+      "Capability",
+      "Segment",
+      "Foundation"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F048",
+    "correct": 0,
+    "refs": "",
+    "question": "Which is NOT a classification criterion TOGAF uses for partitioning architectures?",
+    "answers": [
+      "Vendor",
+      "Breadth",
+      "Depth",
+      "Recency"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F049",
+    "correct": 3,
+    "refs": "",
+    "question": "Why would an enterprise partition its architecture?",
+    "answers": [
+      "To avoid having to govern each partition",
+      "To eliminate the need for an Architecture Repository",
+      "To ensure only one ADM cycle runs at a time",
+      "To reduce complexity and allow different teams and rates of change to be managed"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F050",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the main purpose of the Architecture Development iteration cycle?",
+    "answers": [
+      "To create architecture content by cycling through the Business, IS, and Technology phases",
+      "To establish governance for the EA function",
+      "To plan migration projects and portfolios",
+      "To manage changes after deployment"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F051",
+    "correct": 3,
+    "refs": "",
+    "question": "How should TOGAF be used with a specific architecture style such as microservices?",
+    "answers": [
+      "A different method must replace the ADM",
+      "Only Phase D needs to be performed",
+      "TOGAF does not support architecture styles",
+      "The generic ADM and content are configured (principles, metamodel, viewpoints, governance) to the style"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F052",
+    "correct": 0,
+    "refs": "",
+    "question": "Which three categories classify TOGAF architectural artifacts?",
+    "answers": [
+      "Catalogs, matrices, diagrams",
+      "Principles, models, plans",
+      "Views, viewpoints, concerns",
+      "Deliverables, building blocks, documents"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F053",
+    "correct": 2,
+    "refs": "",
+    "question": "Which part of the Architecture Repository holds the standards with which new architectures must comply?",
+    "answers": [
+      "Reference Library",
+      "Governance Repository",
+      "Standards Library",
+      "Architecture Landscape"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F054",
+    "correct": 2,
+    "refs": "",
+    "question": "Which part of the Architecture Repository records compliance assessments and dispensations?",
+    "answers": [
+      "Architecture Requirements Repository",
+      "Solutions Landscape",
+      "Governance Repository (Governance Log)",
+      "Architecture Metamodel"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F055",
+    "correct": 3,
+    "refs": "",
+    "question": "In the Architecture Continuum, which classification is most generic?",
+    "answers": [
+      "Organization-Specific Architectures",
+      "Industry Architectures",
+      "Common Systems Architectures",
+      "Foundation Architecture"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F056",
+    "correct": 1,
+    "refs": "",
+    "question": "What does the Solutions Continuum represent?",
+    "answers": [
+      "The classification of ABBs from generic to specific",
+      "The classification of solution assets (SBBs) that realize architectures, from generic to specific",
+      "The sequence of solution projects in the Implementation and Migration Plan",
+      "The list of solution vendors approved by the Architecture Board"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F057",
+    "correct": 0,
+    "refs": "",
+    "question": "In which phase is the Solution Concept diagram typically produced?",
+    "answers": [
+      "Phase A",
+      "Preliminary",
+      "Phase C",
+      "Phase E"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F058",
+    "correct": 0,
+    "refs": "",
+    "question": "The Data Dissemination diagram belongs to which phase?",
+    "answers": [
+      "Phase C — Data Architecture",
+      "Phase B",
+      "Phase C — Application Architecture",
+      "Phase D"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F059",
+    "correct": 1,
+    "refs": "",
+    "question": "Which of the following is a characteristic of a good building block?",
+    "answers": [
+      "It is tightly coupled to a single implementation",
+      "It is re-usable, replaceable, and well specified",
+      "It has no defined boundary so it can flex",
+      "It always corresponds to a single vendor product"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F060",
+    "correct": 2,
+    "refs": "",
+    "question": "What is the purpose of the TOGAF Enterprise Metamodel?",
+    "answers": [
+      "To define the ADM phases",
+      "To list all mandatory deliverables",
+      "To define entity types and relationships so architecture content is consistent and traceable",
+      "To specify the Architecture Board's charter"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F061",
+    "correct": 0,
+    "refs": "",
+    "question": "Where is an Organization-Specific Metamodel typically established?",
+    "answers": [
+      "Preliminary Phase",
+      "Phase B",
+      "Phase F",
+      "Phase H"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F062",
+    "correct": 1,
+    "refs": "",
+    "question": "Which content framework category captures roadmaps and binding statements used to steer implementation?",
+    "answers": [
+      "Architecture Principles, Vision, Motivation & Requirements",
+      "Architecture Realization/Transformation",
+      "Technology Architecture",
+      "Architecture Change Management"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F063",
+    "correct": 0,
+    "refs": "",
+    "question": "Which artifact belongs to Phase D?",
+    "answers": [
+      "Platform Decomposition diagram",
+      "Application Portfolio catalog",
+      "Business Footprint diagram",
+      "Benefits diagram"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F064",
+    "correct": 3,
+    "refs": "",
+    "question": "What is the difference between an ABB and an SBB?",
+    "answers": [
+      "ABBs are physical; SBBs are logical",
+      "ABBs are only used in Phase E; SBBs only in Phase B",
+      "There is no difference",
+      "ABBs describe required capability; SBBs describe components that implement it"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F065",
+    "correct": 2,
+    "refs": "",
+    "question": "Which list matches TOGAF's characteristics of good governance?",
+    "answers": [
+      "Agility, Speed, Simplicity, Reuse, Openness, Value",
+      "Control, Audit, Enforcement, Escalation, Reporting, Compliance",
+      "Discipline, Transparency, Independence, Accountability, Responsibility, Fairness",
+      "Strategy, Structure, Systems, Skills, Staff, Style"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F066",
+    "correct": 3,
+    "refs": "",
+    "question": "An implementation implements all the features of the architecture specification correctly, plus some additional features not in the specification. What is its level of conformance?",
+    "answers": [
+      "Compliant",
+      "Fully Conformant",
+      "Consistent",
+      "Conformant"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F067",
+    "correct": 2,
+    "refs": "",
+    "question": "An implementation implements some of the specification's features correctly and nothing outside the specification. What is its level?",
+    "answers": [
+      "Conformant",
+      "Consistent",
+      "Compliant",
+      "Irrelevant"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F068",
+    "correct": 1,
+    "refs": "",
+    "question": "Which governance process handles requests to deviate temporarily from the architecture?",
+    "answers": [
+      "Compliance",
+      "Dispensation",
+      "Monitoring and Reporting",
+      "Environment Management"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F069",
+    "correct": 2,
+    "refs": "",
+    "question": "Which is a responsibility of the Architecture Board?",
+    "answers": [
+      "Writing application code for compliance",
+      "Managing the operational help desk",
+      "Granting dispensations consistent with the technology strategy",
+      "Approving individual employees' timesheets"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F070",
+    "correct": 2,
+    "refs": "",
+    "question": "What is an Architecture Contract?",
+    "answers": [
+      "A procurement contract with a software vendor",
+      "An employment contract for architects",
+      "A joint agreement between development partners and sponsors on deliverables, quality, and fitness-for-purpose of an architecture",
+      "The Architecture Board's charter"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F071",
+    "correct": 1,
+    "refs": "",
+    "question": "Which role administers the architecture compliance review process?",
+    "answers": [
+      "Lead Enterprise Architect",
+      "Architecture Review Co-ordinator",
+      "Customer",
+      "Project Leader"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F072",
+    "correct": 2,
+    "refs": "",
+    "question": "Why does the Architecture Governance Framework separate process, content, and context?",
+    "answers": [
+      "To make governance optional",
+      "To ensure only IT staff can govern",
+      "So new governance material can be introduced without unduly affecting the processes",
+      "To avoid using a repository"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F073",
+    "correct": 0,
+    "refs": "",
+    "question": "Which is the primary goal of an Architecture Compliance review?",
+    "answers": [
+      "To catch errors in the project architecture early, reducing later cost and risk",
+      "To punish non-compliant projects",
+      "To replace project management reviews",
+      "To select vendors"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F074",
+    "correct": 1,
+    "refs": "",
+    "question": "Which statement about the size of an Architecture Board is consistent with TOGAF guidance?",
+    "answers": [
+      "It should include every stakeholder in the enterprise",
+      "A small core of permanent members, with a practical upper limit around ten",
+      "Exactly three members",
+      "Size is irrelevant"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F075",
+    "correct": 1,
+    "refs": "",
+    "question": "How does TOGAF suggest establishing an EA Capability?",
+    "answers": [
+      "By buying a modelling tool first",
+      "By using the ADM itself to architect the practice as a business capability",
+      "By copying another organization's practice exactly",
+      "By skipping the Preliminary Phase"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F076",
+    "correct": 1,
+    "refs": "",
+    "question": "Which level of conformance applies when an implementation implements a specification feature, but not in accordance with the specification?",
+    "answers": [
+      "Irrelevant",
+      "Non-conformant",
+      "Consistent",
+      "Compliant"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F077",
+    "correct": 3,
+    "refs": "",
+    "question": "Which ADM phase establishes the Architecture Vision and the Statement of Architecture Work?",
+    "answers": [
+      "Phase B: Business Architecture",
+      "Preliminary Phase",
+      "Phase E: Opportunities & Solutions",
+      "Phase A: Architecture Vision"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F078",
+    "correct": 2,
+    "refs": "",
+    "question": "Which ADM phase is concerned with the Business Architecture?",
+    "answers": [
+      "Phase D",
+      "Phase C",
+      "Phase B",
+      "Phase A"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F079",
+    "correct": 3,
+    "refs": "",
+    "question": "Phase C of the ADM addresses which architecture domains?",
+    "answers": [
+      "Business and Technology",
+      "Migration and Implementation",
+      "Technology only",
+      "Data and Application (Information Systems) Architectures"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F080",
+    "correct": 2,
+    "refs": "",
+    "question": "Which ADM phase develops the Technology Architecture?",
+    "answers": [
+      "Phase C",
+      "Phase E",
+      "Phase D",
+      "Phase F"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F081",
+    "correct": 3,
+    "refs": "",
+    "question": "Which ADM phase identifies major work packages and Transition Architectures?",
+    "answers": [
+      "Phase D: Technology Architecture",
+      "Phase F: Migration Planning",
+      "Phase G: Implementation Governance",
+      "Phase E: Opportunities & Solutions"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F082",
+    "correct": 3,
+    "refs": "",
+    "question": "Which ADM phase produces the detailed Implementation and Migration Plan?",
+    "answers": [
+      "Phase E: Opportunities & Solutions",
+      "Phase H: Architecture Change Management",
+      "Phase G: Implementation Governance",
+      "Phase F: Migration Planning"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F083",
+    "correct": 2,
+    "refs": "",
+    "question": "Which ADM phase provides architectural oversight of implementation?",
+    "answers": [
+      "Phase H: Architecture Change Management",
+      "Phase F: Migration Planning",
+      "Phase G: Implementation Governance",
+      "Phase A: Architecture Vision"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F084",
+    "correct": 2,
+    "refs": "",
+    "question": "Which ADM phase manages changes to the architecture after deployment?",
+    "answers": [
+      "Phase G: Implementation Governance",
+      "Phase E: Opportunities & Solutions",
+      "Phase H: Architecture Change Management",
+      "Phase F: Migration Planning"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F085",
+    "correct": 0,
+    "refs": "",
+    "question": "What process operates continuously throughout all ADM phases?",
+    "answers": [
+      "Requirements Management",
+      "Gap analysis",
+      "Architecture Governance audit",
+      "Stakeholder removal"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F086",
+    "correct": 2,
+    "refs": "",
+    "question": "Which phase establishes the organization's architecture capability and tailors the ADM?",
+    "answers": [
+      "Phase H",
+      "Phase G",
+      "Preliminary Phase",
+      "Phase A"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F087",
+    "correct": 3,
+    "refs": "",
+    "question": "What is an Architecture Building Block (ABB)?",
+    "answers": [
+      "A project plan",
+      "A purchased software product",
+      "A stakeholder concern",
+      "A component that captures architecture requirements and guides the development of SBBs"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F088",
+    "correct": 3,
+    "refs": "",
+    "question": "What is a Solution Building Block (SBB)?",
+    "answers": [
+      "A risk register",
+      "A governance board",
+      "An abstract requirement",
+      "An implementation that realizes one or more ABBs"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F089",
+    "correct": 2,
+    "refs": "",
+    "question": "What does the Enterprise Continuum provide?",
+    "answers": [
+      "A single mandatory architecture",
+      "A list of employees",
+      "A way to classify and structure reusable architecture and solution artifacts",
+      "A billing system"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F090",
+    "correct": 3,
+    "refs": "",
+    "question": "What is held in the Architecture Repository?",
+    "answers": [
+      "Only meeting minutes",
+      "Only financial data",
+      "Only source code",
+      "Architecture artifacts, reference models, standards, and governance records"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F091",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the purpose of an Architecture Principle?",
+    "answers": [
+      "To guide architecture decision-making and trade-offs",
+      "To replace the ADM",
+      "To list project tasks",
+      "To define network IP ranges"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F092",
+    "correct": 1,
+    "refs": "",
+    "question": "Which document formally authorizes the architecture project and defines scope?",
+    "answers": [
+      "Architecture Definition Document",
+      "Statement of Architecture Work",
+      "Request for Architecture Work",
+      "Architecture Contract"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F093",
+    "correct": 3,
+    "refs": "",
+    "question": "Which deliverable triggers the start of an architecture engagement?",
+    "answers": [
+      "Architecture Contract",
+      "Architecture Vision",
+      "Implementation and Migration Plan",
+      "Request for Architecture Work"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F094",
+    "correct": 2,
+    "refs": "",
+    "question": "What does an Architecture Contract govern?",
+    "answers": [
+      "Employee salaries",
+      "Marketing campaigns",
+      "The agreement between development partners and sponsors on deliverables and conformance",
+      "Data center leases"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F095",
+    "correct": 3,
+    "refs": "",
+    "question": "What is a 'view' in TOGAF terms?",
+    "answers": [
+      "A budget line",
+      "A network switch",
+      "A database table",
+      "A representation of a system from the perspective of related concerns"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F096",
+    "correct": 0,
+    "refs": "",
+    "question": "What is a 'viewpoint'?",
+    "answers": [
+      "A specification of the conventions for constructing and using a view",
+      "A finished diagram",
+      "A risk score",
+      "A vendor contract"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F097",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the purpose of a Stakeholder Map?",
+    "answers": [
+      "To identify stakeholders, their concerns, and engagement approach",
+      "To schedule servers",
+      "To define tax policy",
+      "To store source code"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F098",
+    "correct": 0,
+    "refs": "",
+    "question": "What is gap analysis used for in the ADM?",
+    "answers": [
+      "To identify differences between Baseline and Target Architectures",
+      "To remove stakeholders",
+      "To test code",
+      "To calculate payroll"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F099",
+    "correct": 3,
+    "refs": "",
+    "question": "What is a Transition Architecture?",
+    "answers": [
+      "The final target state",
+      "A stakeholder concern",
+      "A rejected design",
+      "An intermediate, deliverable architecture state between Baseline and Target"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F100",
+    "correct": 2,
+    "refs": "",
+    "question": "What is the role of the Architecture Board?",
+    "answers": [
+      "To manage payroll",
+      "To sell products",
+      "To provide governance, oversight, and decision-making for the architecture",
+      "To write all source code"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F101",
+    "correct": 1,
+    "refs": "",
+    "question": "What is a 'dispensation' in architecture governance?",
+    "answers": [
+      "A salary bonus",
+      "A time-bound, conditional approval to deviate from a standard",
+      "A permanent removal of a standard",
+      "A new ADM phase"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F102",
+    "correct": 2,
+    "refs": "",
+    "question": "What is architecture partitioning used for?",
+    "answers": [
+      "To delete the repository",
+      "To hire staff",
+      "To divide architectures by criteria such as breadth, depth, time, and domain",
+      "To encrypt data"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F103",
+    "correct": 3,
+    "refs": "",
+    "question": "What is the TOGAF Content Framework?",
+    "answers": [
+      "A staffing roster",
+      "A pricing model",
+      "A network topology",
+      "A structured model of the work products the ADM produces"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F104",
+    "correct": 2,
+    "refs": "",
+    "question": "What is a 'concern' in TOGAF?",
+    "answers": [
+      "A coding bug",
+      "A server rack",
+      "An interest of a stakeholder in the system",
+      "A budget surplus"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F105",
+    "correct": 2,
+    "refs": "",
+    "question": "Which best describes 'capability-based planning'?",
+    "answers": [
+      "Planning by headcount only",
+      "Planning by server capacity only",
+      "Planning business change around required business capabilities",
+      "Planning by office location"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F106",
+    "correct": 0,
+    "refs": "",
+    "question": "What is a Business Capability?",
+    "answers": [
+      "A particular ability a business possesses to achieve an outcome",
+      "A specific software product",
+      "A network protocol",
+      "A single employee"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F107",
+    "correct": 1,
+    "refs": "",
+    "question": "What is a value stream?",
+    "answers": [
+      "A data backup",
+      "An end-to-end set of activities that delivers value to a stakeholder",
+      "A server cluster",
+      "A funding source"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F108",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the Architecture Definition Document (ADD)?",
+    "answers": [
+      "A deliverable describing the Baseline and Target Architectures across domains",
+      "A vendor invoice",
+      "A network diagram only",
+      "A payroll report"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F109",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the Architecture Requirements Specification?",
+    "answers": [
+      "A quantitative statement of requirements the architecture must meet",
+      "A list of employees",
+      "A marketing brochure",
+      "A server log"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F110",
+    "correct": 2,
+    "refs": "",
+    "question": "Why tailor the ADM?",
+    "answers": [
+      "To make it longer",
+      "To avoid stakeholders",
+      "To fit the organization's context, sector, and delivery approach",
+      "To remove governance"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F111",
+    "correct": 2,
+    "refs": "",
+    "question": "Which phase confirms the Baseline Business Architecture?",
+    "answers": [
+      "Phase A",
+      "Phase D",
+      "Phase B",
+      "Phase F"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F112",
+    "correct": 3,
+    "refs": "",
+    "question": "What is the main output of Phase A?",
+    "answers": [
+      "Final code",
+      "Signed Architecture Contract for build",
+      "Decommissioned systems",
+      "Architecture Vision and approved Statement of Architecture Work"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F113",
+    "correct": 1,
+    "refs": "",
+    "question": "Which is a key relationship for Requirements Management?",
+    "answers": [
+      "It only runs in Phase A",
+      "It interacts with every ADM phase to manage changing requirements",
+      "It only runs after go-live",
+      "It replaces governance"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F114",
+    "correct": 0,
+    "refs": "",
+    "question": "What does 'interoperability' refer to in architecture?",
+    "answers": [
+      "The ability of systems to exchange and use information",
+      "The cost of licenses",
+      "The speed of a CPU",
+      "The color of a UI"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F115",
+    "correct": 1,
+    "refs": "",
+    "question": "What is a 'baseline' architecture?",
+    "answers": [
+      "The future target state",
+      "The existing (as-is) architecture state",
+      "A test environment",
+      "A rejected option"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F116",
+    "correct": 3,
+    "refs": "",
+    "question": "What is a 'target' architecture?",
+    "answers": [
+      "A budget figure",
+      "The current state",
+      "A discarded design",
+      "The desired future (to-be) architecture state"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F117",
+    "correct": 2,
+    "refs": "",
+    "question": "What governs how a view is constructed?",
+    "answers": [
+      "A stakeholder's salary",
+      "A budget",
+      "A viewpoint",
+      "A server"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F118",
+    "correct": 2,
+    "refs": "",
+    "question": "What is the primary benefit of reusing ABBs/SBBs?",
+    "answers": [
+      "More duplication",
+      "Higher license fees",
+      "Reduced cost, risk, and time through proven, governed assets",
+      "Less governance"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F119",
+    "correct": 3,
+    "refs": "",
+    "question": "Who typically sponsors an architecture engagement?",
+    "answers": [
+      "An external auditor",
+      "An intern",
+      "A vendor sales rep",
+      "A senior business or IT leader with authority and budget"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F120",
+    "correct": 1,
+    "refs": "",
+    "question": "What is the purpose of the Communications Plan?",
+    "answers": [
+      "To write code",
+      "To ensure stakeholders receive the right information at the right time",
+      "To set salaries",
+      "To configure routers"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F121",
+    "correct": 1,
+    "refs": "",
+    "question": "What does 'conformance' mean in governance?",
+    "answers": [
+      "The CPU temperature",
+      "The degree to which an implementation adheres to the architecture",
+      "The office size",
+      "The license cost"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F122",
+    "correct": 1,
+    "refs": "",
+    "question": "What is the main concern of Phase D?",
+    "answers": [
+      "Writing the migration plan",
+      "Defining the Technology Architecture (platforms and infrastructure)",
+      "Managing change requests",
+      "Defining business processes"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F123",
+    "correct": 3,
+    "refs": "",
+    "question": "What is the main concern of Phase F?",
+    "answers": [
+      "Running compliance reviews",
+      "Defining the Vision",
+      "Developing data models",
+      "Finalizing the Implementation and Migration Plan"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F124",
+    "correct": 2,
+    "refs": "",
+    "question": "What is an artifact in the Content Framework?",
+    "answers": [
+      "A purchased server",
+      "A salary",
+      "A work product such as a catalog, matrix, or diagram",
+      "A meeting room"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F125",
+    "correct": 1,
+    "refs": "",
+    "question": "What is a catalog (artifact type)?",
+    "answers": [
+      "A risk owner",
+      "A list of building blocks of a particular type",
+      "A network cable",
+      "A budget approval"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F126",
+    "correct": 3,
+    "refs": "",
+    "question": "What is a matrix (artifact type)?",
+    "answers": [
+      "A single diagram of one system",
+      "A salary table",
+      "A server log",
+      "A representation of relationships between building blocks"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F127",
+    "correct": 3,
+    "refs": "",
+    "question": "Which best describes 'risk' handling in the ADM?",
+    "answers": [
+      "Risks are removed by deleting stakeholders",
+      "Risks are ignored until go-live",
+      "Risks are only financial",
+      "Risks are identified, assessed, and managed throughout the cycle"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F128",
+    "correct": 3,
+    "refs": "",
+    "question": "What is a key reason to define Architecture Principles early?",
+    "answers": [
+      "To finalize source code",
+      "To approve invoices",
+      "To set CPU clock speeds",
+      "To provide consistent guidance for later decisions and trade-offs"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F129",
+    "correct": 0,
+    "refs": "",
+    "question": "Which ADM phase would you revisit to handle a major change that re-architects the enterprise?",
+    "answers": [
+      "Begin a new ADM iteration from the Architecture Vision",
+      "Ignore it",
+      "Delete the repository",
+      "Stay in Phase G permanently"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F130",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the relationship between ABBs and SBBs?",
+    "answers": [
+      "SBBs realize ABBs",
+      "They are unrelated",
+      "ABBs replace governance",
+      "ABBs realize SBBs"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F131",
+    "correct": 1,
+    "refs": "",
+    "question": "What is the purpose of a compliance review?",
+    "answers": [
+      "To buy servers",
+      "To verify a project conforms to the target architecture and standards",
+      "To hire architects",
+      "To calculate taxes"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F132",
+    "correct": 0,
+    "refs": "",
+    "question": "Which statement about the ADM is correct?",
+    "answers": [
+      "It is iterative and can be tailored to the enterprise",
+      "It excludes governance",
+      "It must be run once, unchanged",
+      "It forbids iteration"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F133",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the main value of Transition Architectures?",
+    "answers": [
+      "They enable incremental, lower-risk delivery of value",
+      "They replace the Target",
+      "They remove governance",
+      "They delete requirements"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F134",
+    "correct": 3,
+    "refs": "",
+    "question": "What does the Preliminary Phase define regarding governance?",
+    "answers": [
+      "The final migration plan",
+      "The data model",
+      "The go-live date",
+      "The architecture governance framework and operating model"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F135",
+    "correct": 3,
+    "refs": "",
+    "question": "Which of the following is NOT an output of the Preliminary Phase?",
+    "answers": [
+      "Initial Architecture Repository",
+      "Architecture Principles",
+      "Tailored Architecture Framework",
+      "An approved Implementation and Migration Plan"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F136",
+    "correct": 1,
+    "refs": "",
+    "question": "Which deliverable established in the Preliminary Phase defines the rules that govern the architecture practice?",
+    "answers": [
+      "Implementation and Migration Plan",
+      "Architecture Governance Framework",
+      "Architecture Vision",
+      "Statement of Architecture Work"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F137",
+    "correct": 3,
+    "refs": "",
+    "question": "Which input to Phase A is mandatory rather than optional?",
+    "answers": [
+      "Architecture Vision",
+      "Architecture Definition Document",
+      "Implementation and Migration Plan",
+      "Request for Architecture Work"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F138",
+    "correct": 2,
+    "refs": "",
+    "question": "What is the purpose of the Capability Assessment produced or refined in Phase A?",
+    "answers": [
+      "To replace the Statement of Architecture Work",
+      "To define product pricing",
+      "To establish the baseline business, IT, and architecture capability ready to undertake the engagement",
+      "To audit financial statements"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F139",
+    "correct": 2,
+    "refs": "",
+    "question": "Which artifact catalogs the business capabilities of an enterprise?",
+    "answers": [
+      "Application Portfolio Catalog",
+      "Data Entity Catalog",
+      "Business Capabilities Catalog",
+      "Technology Standards Catalog"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F140",
+    "correct": 0,
+    "refs": "",
+    "question": "Which best describes a Value Stream Stage?",
+    "answers": [
+      "A discrete step within an end-to-end value stream that produces a defined value item",
+      "A funding milestone",
+      "A vendor SKU",
+      "A budget code"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F141",
+    "correct": 1,
+    "refs": "",
+    "question": "Which artifact shows the relationship between data entities and the business functions that consume them?",
+    "answers": [
+      "Project Gantt Chart",
+      "Data Entity / Business Function Matrix",
+      "Risk Register",
+      "Network Diagram"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F142",
+    "correct": 2,
+    "refs": "",
+    "question": "Which catalog enumerates the application components present in the enterprise?",
+    "answers": [
+      "Stakeholder Map",
+      "Standards Library",
+      "Application Portfolio Catalog",
+      "Implementation Factor Catalog"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F143",
+    "correct": 2,
+    "refs": "",
+    "question": "Which catalog records the technology standards the enterprise has committed to?",
+    "answers": [
+      "Application Portfolio Catalog",
+      "Data Entity Catalog",
+      "Technology Standards Catalog",
+      "Stakeholder Catalog"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F144",
+    "correct": 3,
+    "refs": "",
+    "question": "What is the purpose of the Consolidated Gaps, Solutions and Dependencies Matrix?",
+    "answers": [
+      "To replace the Architecture Vision",
+      "To track employee performance",
+      "To set product prices",
+      "To consolidate gaps with candidate solutions and dependencies as input to defining work packages and Transition Architectures"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F145",
+    "correct": 0,
+    "refs": "",
+    "question": "Which of the following is one of the three basic implementation approaches discussed in Phase E?",
+    "answers": [
+      "Evolutionary (incremental change)",
+      "Skip Phase F",
+      "Outsource the architecture function",
+      "Disband the Architecture Board"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F146",
+    "correct": 1,
+    "refs": "",
+    "question": "What is the role of the Implementation and Migration Plan?",
+    "answers": [
+      "A list of stakeholders",
+      "A schedule for delivery of the Transition Architectures with timing, cost and resourcing",
+      "A glossary of TOGAF terms",
+      "An employee handbook"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F147",
+    "correct": 3,
+    "refs": "",
+    "question": "During Phase G, which document binds the delivery organization to deliver in conformance with the architecture?",
+    "answers": [
+      "Capability Assessment",
+      "Architecture Vision",
+      "Communications Plan",
+      "Architecture Contract"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F148",
+    "correct": 2,
+    "refs": "",
+    "question": "Which governance mechanism formally assesses whether an implementation conforms to its architecture?",
+    "answers": [
+      "Stakeholder Map",
+      "Capability Assessment",
+      "Architecture Compliance Review",
+      "Business Scenario"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F149",
+    "correct": 2,
+    "refs": "",
+    "question": "Which classification of change normally triggers a new ADM cycle starting at the Architecture Vision?",
+    "answers": [
+      "Incremental change",
+      "No-impact change",
+      "Re-architecting change",
+      "Simplification change"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F150",
+    "correct": 1,
+    "refs": "",
+    "question": "Which artifact captures requirements that the architecture is expected to satisfy?",
+    "answers": [
+      "Statement of Architecture Work",
+      "Architecture Requirements Specification",
+      "Capability Assessment",
+      "Architecture Contract"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F151",
+    "correct": 1,
+    "refs": "",
+    "question": "What is the primary purpose of a Business Transformation Readiness Assessment?",
+    "answers": [
+      "To replace the Architecture Vision",
+      "To assess the organization's preparedness to undertake the change implied by the target architecture",
+      "To audit project budgets",
+      "To select cloud vendors"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F152",
+    "correct": 3,
+    "refs": "",
+    "question": "What is a Business Scenario used for in the ADM?",
+    "answers": [
+      "To run penetration tests",
+      "To approve invoices",
+      "To replace the Statement of Architecture Work",
+      "To define stakeholders, business processes, technology environment, desired outcomes and SMART objectives that drive the architecture"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F153",
+    "correct": 3,
+    "refs": "",
+    "question": "How does TOGAF treat security in architecture development?",
+    "answers": [
+      "As an optional add-on for regulated industries",
+      "As a separate framework that replaces the ADM",
+      "Only in Phase D after technology is selected",
+      "As a cross-cutting concern integrated across all ADM phases"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F154",
+    "correct": 3,
+    "refs": "",
+    "question": "Which three levels are typically used to organize the Architecture Landscape?",
+    "answers": [
+      "Vision, Build, Run",
+      "Business, Data, Technology",
+      "Baseline, Transition, Target",
+      "Strategic, Segment, Capability"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F155",
+    "correct": 0,
+    "refs": "",
+    "question": "Which iteration cycle within the ADM repeatedly executes Phases B, C and D to develop target architectures?",
+    "answers": [
+      "Architecture Development iteration",
+      "Transition Planning iteration",
+      "Architecture Context iteration",
+      "Architecture Governance iteration"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F156",
+    "correct": 1,
+    "refs": "",
+    "question": "Which iteration cycle iterates between Phases E and F?",
+    "answers": [
+      "Architecture Definition iteration",
+      "Transition Planning iteration",
+      "Requirements iteration",
+      "Architecture Context iteration"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F157",
+    "correct": 1,
+    "refs": "",
+    "question": "Which of the following is a partitioning criterion identified in TOGAF for organising architectures?",
+    "answers": [
+      "Network OSI layers",
+      "Subject matter (breadth), time period, level of detail, and maturity/volatility",
+      "Office floor plans",
+      "Salary bands"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F158",
+    "correct": 0,
+    "refs": "",
+    "question": "In TOGAF architecture partitioning, what does 'subject matter' (breadth) typically classify architectures by?",
+    "answers": [
+      "Functional subject areas such as applications, departments, divisions, products, services or sites",
+      "Vendor invoices",
+      "Hardware brands",
+      "Employee headcount"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F159",
+    "correct": 0,
+    "refs": "",
+    "question": "Which part of the Architecture Repository holds generic reusable guidance such as reference models and patterns?",
+    "answers": [
+      "Reference Library",
+      "Solutions Landscape",
+      "Architecture Landscape",
+      "Governance Repository"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F160",
+    "correct": 2,
+    "refs": "",
+    "question": "Which part of the Architecture Repository records governance activity (agendas, decisions, dispensations)?",
+    "answers": [
+      "Standards Library",
+      "Solutions Landscape",
+      "Governance Repository",
+      "Reference Library"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F161",
+    "correct": 2,
+    "refs": "",
+    "question": "Which part of the Architecture Repository holds the standards the enterprise must comply with?",
+    "answers": [
+      "Enterprise Repository",
+      "Architecture Requirements Repository",
+      "Standards Library",
+      "Reference Library"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F162",
+    "correct": 2,
+    "refs": "",
+    "question": "Where in the Architecture Repository are authorized architecture requirements held?",
+    "answers": [
+      "Solutions Landscape",
+      "Reference Library",
+      "Architecture Requirements Repository",
+      "Governance Repository"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F163",
+    "correct": 1,
+    "refs": "",
+    "question": "Which part of the Architecture Repository represents the architectures themselves at Strategic, Segment and Capability levels?",
+    "answers": [
+      "Reference Library",
+      "Architecture Landscape",
+      "Standards Library",
+      "Governance Repository"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F164",
+    "correct": 3,
+    "refs": "",
+    "question": "In the Enterprise Continuum, which end represents the most generic, reusable architectural assets?",
+    "answers": [
+      "Organization-Specific Solutions",
+      "Common Systems Solutions",
+      "Industry Solutions",
+      "Foundation Architectures (Architecture Continuum end)"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F165",
+    "correct": 2,
+    "refs": "",
+    "question": "How are the Architecture Continuum and Solutions Continuum related?",
+    "answers": [
+      "They both store source code only",
+      "The Solutions Continuum replaces the Architecture Continuum",
+      "Each architecture stage in the Architecture Continuum has corresponding solutions in the Solutions Continuum that realise it",
+      "They are entirely independent"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F166",
+    "correct": 1,
+    "refs": "",
+    "question": "Which of the following is NOT one of the levels of architecture conformance defined by TOGAF?",
+    "answers": [
+      "Consistent",
+      "Conformant by default",
+      "Conformant",
+      "Irrelevant"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F167",
+    "correct": 1,
+    "refs": "",
+    "question": "Who typically sponsors the Architecture Board?",
+    "answers": [
+      "An external auditor",
+      "A senior executive at the highest level of the organisation, such as the CIO",
+      "A vendor account manager",
+      "An intern"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F168",
+    "correct": 3,
+    "refs": "",
+    "question": "In TOGAF risk management, what is 'residual risk'?",
+    "answers": [
+      "Risk that is automatically eliminated",
+      "Risk that is transferred to a third party",
+      "Risk that has not yet been identified",
+      "The risk remaining after mitigation actions have been applied"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F169",
+    "correct": 2,
+    "refs": "",
+    "question": "Which TOGAF concept describes the entities, attributes and relationships used to structure architectural information?",
+    "answers": [
+      "Architecture Vision",
+      "Stakeholder Map",
+      "TOGAF Enterprise Metamodel",
+      "Communications Plan"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F170",
+    "correct": 0,
+    "refs": "",
+    "question": "In the Power/Interest stakeholder matrix used to support stakeholder management, which group must be 'managed closely'?",
+    "answers": [
+      "High-power, high-interest stakeholders",
+      "Low-power, high-interest stakeholders",
+      "High-power, low-interest stakeholders",
+      "Low-power, low-interest stakeholders"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F171",
+    "correct": 0,
+    "refs": "",
+    "question": "What is the purpose of the Stakeholder Matrix?",
+    "answers": [
+      "To classify stakeholders by attributes such as power and interest to determine engagement approach",
+      "To record source-code commits",
+      "To list servers",
+      "To set salaries"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F172",
+    "correct": 1,
+    "refs": "",
+    "question": "What is an Interoperability Requirement?",
+    "answers": [
+      "A hardware warranty",
+      "A statement of the degree to which information must be shared between systems",
+      "A pricing schedule",
+      "An office floor plan"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F173",
+    "correct": 3,
+    "refs": "",
+    "question": "Which is true of the Architecture Vision document?",
+    "answers": [
+      "It is the Implementation and Migration Plan",
+      "It is a list of vendors",
+      "It is the final detailed design",
+      "It provides a first-cut, high-level description of the Baseline and Target Architectures"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F174",
+    "correct": 3,
+    "refs": "",
+    "question": "Which best describes the relationship of Requirements Management to the ADM phases?",
+    "answers": [
+      "It runs only in Phase A",
+      "It replaces governance",
+      "It runs only after go-live",
+      "Requirements Management runs continuously and interacts with every ADM phase"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F175",
+    "correct": 2,
+    "refs": "",
+    "question": "Which of the following is an explicit purpose of tailoring the ADM?",
+    "answers": [
+      "To delete the repository",
+      "To make the ADM longer",
+      "To align the method with the organisation's context (industry, scale, agility, regulation)",
+      "To remove governance"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F176",
+    "correct": 3,
+    "refs": "",
+    "question": "Which Phase B technique helps prioritise capability investment by linking capabilities to outcomes?",
+    "answers": [
+      "Capacity planning of hardware",
+      "Penetration testing",
+      "Tax planning",
+      "Capability-based planning"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F177",
+    "correct": 2,
+    "refs": "",
+    "question": "Which best distinguishes architecture governance from architecture management?",
+    "answers": [
+      "Governance is optional",
+      "They are synonyms",
+      "Governance sets direction and ensures compliance; management plans and operates the architecture practice",
+      "Management replaces governance"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F178",
+    "correct": 1,
+    "refs": "",
+    "question": "Which of these is a typical outcome of an Architecture Compliance Review?",
+    "answers": [
+      "A salary increase",
+      "An assessment classifying the project against TOGAF conformance levels",
+      "A network upgrade",
+      "A new vendor contract"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F179",
+    "correct": 1,
+    "refs": "",
+    "question": "Which best describes an Enterprise Architecture Capability?",
+    "answers": [
+      "A single product purchase",
+      "The ability of the enterprise to establish, sustain and use the Enterprise Architecture practice",
+      "A finance function",
+      "An IT operations team"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F180",
+    "correct": 1,
+    "refs": "",
+    "question": "In which phase is the Communications Plan typically first established?",
+    "answers": [
+      "Phase G",
+      "Phase A",
+      "Phase H",
+      "Phase F"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F181",
+    "correct": 3,
+    "refs": "",
+    "question": "Which best describes the levels of building block?",
+    "answers": [
+      "Building blocks are always physical software",
+      "Only Solution Building Blocks are governed",
+      "Building blocks may not be reused",
+      "Building blocks may exist at any level of detail — strategic ABBs through to physical SBBs — and decompose into smaller building blocks"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F182",
+    "correct": 1,
+    "refs": "",
+    "question": "Which Common Systems Architecture example is typically held in the Enterprise Continuum?",
+    "answers": [
+      "A salary schedule",
+      "Generic security architecture",
+      "A specific vendor's billing application",
+      "The enterprise's organisation chart"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F183",
+    "correct": 2,
+    "refs": "",
+    "question": "Which is true of the Architecture Definition Document?",
+    "answers": [
+      "It is identical to the Implementation and Migration Plan",
+      "It is created only in Phase H",
+      "It is updated and elaborated across Phases B, C, and D",
+      "It is a single static document set in Phase A"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F184",
+    "correct": 1,
+    "refs": "",
+    "question": "What does the Implementation Factor Catalog capture?",
+    "answers": [
+      "Office floor plans",
+      "Factors (risks, issues, assumptions, dependencies, actions, impacts) that will influence the architecture implementation",
+      "Salaries of architects",
+      "A glossary of technical terms"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F185",
+    "correct": 3,
+    "refs": "",
+    "question": "What does the Architecture Roadmap describe?",
+    "answers": [
+      "A budget forecast",
+      "A diagram of network cabling",
+      "An employee handbook",
+      "A timeline of individual work packages and Transition Architectures that move from baseline to target"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F186",
+    "correct": 2,
+    "refs": "",
+    "question": "Which is true of a dispensation in architecture governance?",
+    "answers": [
+      "It is a permanent removal of a standard",
+      "It is granted by the delivery team itself",
+      "It is time-bound, conditional, recorded, and triggers a remediation plan",
+      "It is informal and undocumented"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F187",
+    "correct": 2,
+    "refs": "",
+    "question": "Which statement is true about ABBs and SBBs?",
+    "answers": [
+      "ABBs are produced only after SBBs",
+      "ABBs are concrete; SBBs are abstract",
+      "An ABB defines what is required; an SBB is the concrete realisation, often product-specific",
+      "They are interchangeable"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F188",
+    "correct": 0,
+    "refs": "",
+    "question": "Which best describes the focus of Phase E (Opportunities & Solutions)?",
+    "answers": [
+      "Identify major work packages and define Transition Architectures",
+      "Govern post-implementation change",
+      "Establish the Architecture Capability",
+      "Develop the detailed Technology Architecture"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F189",
+    "correct": 1,
+    "refs": "",
+    "question": "Which is a key Phase G activity?",
+    "answers": [
+      "Establish the architecture capability",
+      "Provide architectural oversight of implementation, including compliance reviews",
+      "Develop the Business Architecture",
+      "Define the Architecture Vision"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F190",
+    "correct": 3,
+    "refs": "",
+    "question": "Which of the following is a recognised category of architectural change handled in Phase H?",
+    "answers": [
+      "Salary change",
+      "Office relocation change",
+      "Stock-price change",
+      "Simplification change"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F191",
+    "correct": 3,
+    "refs": "",
+    "question": "Which is the correct order of ADM phases following Phase A?",
+    "answers": [
+      "B, D, C, E, F, H, G",
+      "C, D, B, F, E, G, H",
+      "C, B, D, E, G, F, H",
+      "B, C, D, E, F, G, H"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F192",
+    "correct": 2,
+    "refs": "",
+    "question": "Which document is approved at the end of Phase A?",
+    "answers": [
+      "Architecture Contract for implementation",
+      "Implementation and Migration Plan",
+      "Statement of Architecture Work",
+      "Architecture Repository"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F193",
+    "correct": 1,
+    "refs": "",
+    "question": "Transition Architectures are described in which artifact?",
+    "answers": [
+      "Business Footprint Diagram",
+      "Architecture Roadmap",
+      "Stakeholder Map",
+      "Risk Register"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F194",
+    "correct": 2,
+    "refs": "",
+    "question": "Where can practitioners find practical guidance that complements the TOGAF Standard?",
+    "answers": [
+      "Vendor product manuals",
+      "Vendor pricing catalogs",
+      "The Open Group Library (TOGAF Series Guides)",
+      "Internal HR policies"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F195",
+    "correct": 3,
+    "refs": "",
+    "question": "Which is a recommended structure for an Architecture Principle?",
+    "answers": [
+      "Floor, Room, Desk, Chair",
+      "ID, Salary, Bonus",
+      "Vendor, Cost, License, Owner",
+      "Name, Statement, Rationale, Implications"
+    ],
+    "figure": "",
+    "correct_letter": "D"
+  },
+  {
+    "id": "F196",
+    "correct": 2,
+    "refs": "",
+    "question": "Which technique helps ensure that architecture artifacts address stakeholder concerns?",
+    "answers": [
+      "Marketing segmentation",
+      "Office relocation planning",
+      "Architecture Views and Viewpoints",
+      "Penetration testing"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F197",
+    "correct": 1,
+    "refs": "",
+    "question": "Which is a typical output of Phase D?",
+    "answers": [
+      "Architecture Vision document",
+      "Target Technology Architecture (including technology components)",
+      "Architecture Capability Assessment",
+      "Approved Implementation and Migration Plan"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F198",
+    "correct": 0,
+    "refs": "",
+    "question": "Which TOGAF technique is used to identify what is missing between the Baseline and Target Architectures?",
+    "answers": [
+      "Gap Analysis",
+      "Capacity Planning",
+      "Stakeholder Mapping",
+      "Capability-Based Planning"
+    ],
+    "figure": "",
+    "correct_letter": "A"
+  },
+  {
+    "id": "F199",
+    "correct": 1,
+    "refs": "",
+    "question": "During gap analysis, which of the following is a typical category of finding?",
+    "answers": [
+      "Items the architect personally prefers",
+      "Items 'New' that exist in Target but not Baseline",
+      "A vendor's price list",
+      "An employee performance score"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F200",
+    "correct": 2,
+    "refs": "",
+    "question": "In TOGAF risk management, what is 'initial risk'?",
+    "answers": [
+      "Risk after full mitigation",
+      "Risk that has been accepted",
+      "Risk categorisation prior to determining and implementing mitigating actions",
+      "Risk that has been transferred"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F201",
+    "correct": 2,
+    "refs": "",
+    "question": "Which is a typical artefact for tracking risk through the ADM?",
+    "answers": [
+      "Application Portfolio Catalog",
+      "Stakeholder Map",
+      "Consolidated Risk Register / Risk Assessment matrix",
+      "Capability Assessment"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F202",
+    "correct": 2,
+    "refs": "",
+    "question": "Which Architecture Landscape level is the longest-term and least detailed?",
+    "answers": [
+      "Capability",
+      "Transition",
+      "Strategic",
+      "Segment"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  },
+  {
+    "id": "F203",
+    "correct": 1,
+    "refs": "",
+    "question": "Which Architecture Landscape level is short-term, highly detailed, and bounded by what one project can deliver?",
+    "answers": [
+      "Foundation",
+      "Capability",
+      "Strategic",
+      "Segment"
+    ],
+    "figure": "",
+    "correct_letter": "B"
+  },
+  {
+    "id": "F204",
+    "correct": 2,
+    "refs": "",
+    "question": "Which best describes the purpose of an EA Capability?",
+    "answers": [
+      "To set salaries",
+      "To centralise IT operations",
+      "To establish, sustain and use an EA practice that delivers value through change",
+      "To replace project management"
+    ],
+    "figure": "",
+    "correct_letter": "C"
+  }
+]

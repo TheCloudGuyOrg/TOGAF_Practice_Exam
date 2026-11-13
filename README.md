@@ -1,93 +1,66 @@
-# TOGAF_Practice_Exam
+# TOGAF Standard, 10th Edition Practice Exam
 
+A self-contained, offline practice exam for the TOGAF Standard, 10th Edition certifications.
+Pick **Foundation (OGEA-101)** or **Practitioner (OGEA-102)**, choose how many questions, and
+get instant feedback plus a review of every missed question at the end.
 
+## Use it
 
-## Getting started
+Open `index.html` in any modern browser. No server, install, or network connection is needed.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+| Exam | Questions in pool | Real exam format | Pass mark |
+|---|---|---|---|
+| Foundation (OGEA-101) | 204 | 40 questions, 60 minutes, closed book | 60% |
+| Practitioner (OGEA-102) | 43 | 8 scenario questions, 90 minutes, open book | 60% |
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Questions and answer choices are shuffled on every attempt. The real Practitioner exam uses
+graduated scoring (5/3/1/0 points per option); this practice test marks only the best answer as correct.
 
-## Add your files
+## Files
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+| File | Purpose |
+|---|---|
+| `index.html` | The built exam (generated; do not edit by hand) |
+| `TOGAF10_Foundation_Question_Pool.json` | Foundation question pool |
+| `TOGAF10_Practitioner_Question_Pool.json` | Practitioner question pool |
+| `template_head.html`, `template_app.html` | Page markup, styles, and app logic |
+| `build.sh` | Embeds both pools into `index.html` |
+| `Supplemental_Pool_LICENSE.txt` | MIT license notice for adapted questions |
 
+## Edit questions and rebuild
+
+Each pool is a JSON array in this format:
+
+```json
+{
+  "id": "F001",
+  "correct": 0,
+  "refs": "",
+  "question": "Question text",
+  "answers": ["Choice A", "Choice B", "Choice C", "Choice D"],
+  "figure": "",
+  "correct_letter": "A"
+}
 ```
-cd existing_repo
-git remote add origin https://code.aws.dev/personal_projects/alias_d/dercox/TOGAF_Practice_Exam.git
-git branch -M main
-git push -uf origin main
+
+`correct` is the 0-based index into `answers`, and `correct_letter` must match it (0 = A).
+After editing either pool, rebuild the page:
+
+```bash
+./build.sh
 ```
 
-## Integrate with your tools
+## Question sources
 
-* [Set up project integrations](https://code.aws.dev/personal_projects/alias_d/dercox/TOGAF_Practice_Exam/-/settings/integrations)
+- **F001–F076, P001–P027:** the team's TOGAF study buddy quiz bank (original wording, Modules 0–5 and P1–P7).
+- **F077–F204, P028–P043:** adapted from [csahli/TOGAF_EA_10_Prep](https://github.com/csahli/TOGAF_EA_10_Prep)
+  under the MIT License (see `Supplemental_Pool_LICENSE.txt`). Answers reflect that author's
+  interpretation, not an Open Group answer key.
 
-## Collaborate with your team
+## Disclaimer
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+This is an independent study aid. The questions are original practice items, not actual exam
+questions, and may contain errors. Verify answers against the official TOGAF Standard, which wins
+wherever it disagrees with this material. For official practice tests, use The Open Group Shop.
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+TOGAF® is a registered trademark of The Open Group.

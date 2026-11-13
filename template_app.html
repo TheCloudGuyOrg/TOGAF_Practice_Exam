@@ -1,0 +1,178 @@
+// Exam settings from The Open Group's published exam formats.
+var exams = {
+  foundation:   {name: 'Foundation',   code: 'OGEA-101', examSize: 40, passPct: 60, presets: [10, 20, 40, 60, 100],
+                 info: 'Real exam: 40 questions, 60 minutes, closed book, pass mark 60% (24/40).'},
+  practitioner: {name: 'Practitioner', code: 'OGEA-102', examSize: 8,  passPct: 60, presets: [4, 8, 16, 24],
+                 info: 'Real exam: 8 scenario questions, 90 minutes, open book, pass mark 60% (24/40). ' +
+                       'The real exam uses graduated scoring (5/3/1/0); this practice test marks only the best answer as correct.'}
+};
+var LETTERS = ['A', 'B', 'C', 'D'];
+var currentExam = null, quizQuestions = [], currentIndex = 0, correctCount = 0,
+    totalQuestions = 10, answered = false, missed = [], answerMap = [];
+
+function el(id) { return document.getElementById(id); }
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function show(id) { ['setup', 'quiz', 'results'].forEach(function (s) { el(s).style.display = (s === id) ? 'block' : 'none'; }); }
+
+function initSetup() {
+  Object.keys(exams).forEach(function (k) {
+    el('meta-' + k).textContent = pools[k].length + ' questions in pool. ' + exams[k].info;
+  });
+}
+
+function selectExam(key) {
+  currentExam = key;
+  var ex = exams[key], poolSize = pools[key].length;
+  Object.keys(exams).forEach(function (k) { el('btn-' + k).setAttribute('aria-pressed', String(k === key)); });
+  el('subtitle').textContent = ex.name + ' (' + ex.code + ') \u2022 ' + poolSize + ' questions in pool';
+  el('countHint').textContent = 'The real exam has ' + ex.examSize + ' questions (pass mark ' + ex.passPct + '%). Choose a preset or enter a custom number.';
+  var pb = el('presetButtons');
+  pb.innerHTML = '';
+  ex.presets.filter(function (n) { return n < poolSize; }).concat([poolSize]).forEach(function (n) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset-btn';
+    b.textContent = n === ex.examSize ? n + ' (Full Exam)' : (n === poolSize ? 'All ' + n : String(n));
+    b.onclick = function () { startQuiz(n); };
+    pb.appendChild(b);
+  });
+  var ci = el('customCount');
+  ci.max = poolSize;
+  ci.value = ex.examSize;
+  el('countSection').style.display = 'block';
+}
+
+function startQuiz(count) {
+  if (!currentExam) return;
+  var pool = pools[currentExam];
+  count = Math.max(1, Math.min(count || exams[currentExam].examSize, pool.length));
+  totalQuestions = count;
+  quizQuestions = shuffle(pool.slice()).slice(0, count);
+  currentIndex = 0; correctCount = 0; missed = [];
+  show('quiz');
+  showQuestion();
+}
+
+function showQuestion() {
+  var q = quizQuestions[currentIndex];
+  answered = false;
+  el('questionId').textContent = exams[currentExam].name + ' \u2022 ' + q.id;
+  el('questionText').textContent = q.question;
+  el('questionCounter').textContent = 'Question ' + (currentIndex + 1) + ' of ' + totalQuestions;
+  el('scoreTracker').textContent = 'Score: ' + correctCount + '/' + currentIndex;
+  var pct = Math.round((currentIndex / totalQuestions) * 100);
+  el('progressFill').style.width = pct + '%';
+  el('progressBar').setAttribute('aria-valuenow', String(pct));
+  el('feedback').className = 'feedback';
+  el('feedback').textContent = '';
+  el('nextBtn').style.display = 'none';
+
+  // Shuffle the answer order so the letter position can't be memorised.
+  answerMap = shuffle(q.answers.map(function (_, i) { return i; }));
+  var c = el('answersContainer');
+  c.innerHTML = '';
+  answerMap.forEach(function (orig, pos) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'answer-btn';
+    var letter = document.createElement('span');
+    letter.className = 'answer-letter';
+    letter.setAttribute('aria-hidden', 'true');
+    letter.textContent = LETTERS[pos];
+    var txt = document.createElement('span');
+    txt.textContent = q.answers[orig];
+    b.appendChild(letter);
+    b.appendChild(txt);
+    b.setAttribute('aria-label', LETTERS[pos] + ': ' + q.answers[orig]);
+    b.onclick = function () { selectAnswer(orig); };
+    c.appendChild(b);
+  });
+  // Keep keyboard focus in the question after moving on.
+  if (c.firstChild) c.firstChild.focus();
+}
+
+function selectAnswer(sel) {
+  if (answered) return;
+  answered = true;
+  var q = quizQuestions[currentIndex], fb = el('feedback');
+  var btns = el('answersContainer').children;
+  for (var pos = 0; pos < btns.length; pos++) {
+    var orig = answerMap[pos];
+    btns[pos].classList.add('disabled');
+    btns[pos].setAttribute('aria-disabled', 'true');
+    if (orig === q.correct) btns[pos].classList.add('correct');
+    if (orig === sel && sel !== q.correct) btns[pos].classList.add('incorrect');
+  }
+  fb.textContent = '';
+  if (sel === q.correct) {
+    correctCount++;
+    fb.className = 'feedback correct-fb';
+    fb.textContent = 'Correct!';
+  } else {
+    fb.className = 'feedback incorrect-fb';
+    fb.appendChild(document.createTextNode('Incorrect. The correct answer is '));
+    var strong = document.createElement('strong');
+    strong.textContent = LETTERS[answerMap.indexOf(q.correct)] + ': ' + q.answers[q.correct];
+    fb.appendChild(strong);
+    missed.push({question: q, selected: sel, answerMap: answerMap.slice()});
+  }
+  el('scoreTracker').textContent = 'Score: ' + correctCount + '/' + (currentIndex + 1);
+  var nb = el('nextBtn');
+  nb.style.display = 'block';
+  nb.textContent = currentIndex < totalQuestions - 1 ? 'Next Question' : 'See Results';
+  nb.focus();
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= totalQuestions) showResults(); else showQuestion();
+}
+
+function addLine(parent, cls, text) {
+  var d = document.createElement('div');
+  d.className = cls;
+  d.textContent = text;
+  parent.appendChild(d);
+}
+
+function showResults() {
+  show('results');
+  var ex = exams[currentExam];
+  var pct = Math.round((correctCount / totalQuestions) * 100);
+  var passed = pct >= ex.passPct;
+  var c = el('scoreCircle');
+  c.className = 'score-circle ' + (passed ? 'pass' : 'fail');
+  c.textContent = pct + '%';
+  el('resultsText').textContent = (passed ? 'You Passed!' : 'Keep Studying') + ' \u2022 ' + ex.name;
+  el('resultsDetail').textContent = correctCount + ' correct out of ' + totalQuestions + ' (passing is ' + ex.passPct + '%)';
+  var r = el('reviewSection');
+  r.innerHTML = '';
+  var h = document.createElement('h3');
+  if (missed.length === 0) {
+    h.style.color = '#4caf50';
+    h.textContent = 'Perfect Score!';
+    r.appendChild(h);
+    return;
+  }
+  h.textContent = 'Missed Questions (' + missed.length + ')';
+  r.appendChild(h);
+  missed.forEach(function (m) {
+    var item = document.createElement('div');
+    item.className = 'review-item';
+    addLine(item, 'q-id', m.question.id);
+    addLine(item, 'q-text', m.question.question);
+    addLine(item, 'your-answer', 'Your answer: ' + LETTERS[m.answerMap.indexOf(m.selected)] + ' - ' + m.question.answers[m.selected]);
+    addLine(item, 'correct-answer', 'Correct: ' + LETTERS[m.answerMap.indexOf(m.question.correct)] + ' - ' + m.question.answers[m.question.correct]);
+    r.appendChild(item);
+  });
+}
+
+function showSetup() { show('setup'); }
+
+initSetup();
+</script>
+</body>
+</html>
