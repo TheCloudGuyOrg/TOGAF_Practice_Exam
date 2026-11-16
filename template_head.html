@@ -28,6 +28,17 @@ h1{text-align:center;color:#00d4ff;margin-bottom:8px;font-size:1.8rem}
 .custom-input button{background:#e94560;border:none;color:#fff;padding:10px 20px;border-radius:8px;font-size:1rem;cursor:pointer}
 .custom-input button:hover,.custom-input button:focus-visible{background:#ff6b6b;outline:none}
 #countSection{display:none;padding-top:24px;border-top:1px solid #0f3460}
+.section-list{border:none;text-align:left;margin:0 auto 16px;max-width:560px;display:flex;flex-direction:column;gap:8px}
+.section-item{display:flex;align-items:center;gap:12px;background:#1a1a2e;border:2px solid #0f3460;border-radius:8px;padding:10px 14px;cursor:pointer}
+.section-item:has(input:checked){border-color:#00d4ff}
+.section-item:focus-within{outline:2px solid #fff}
+.section-item input{width:18px;height:18px;accent-color:#00d4ff;flex:0 0 auto}
+.section-item .section-name{flex:1;color:#e0e0e0}
+.section-item .section-count{color:#888;font-size:0.85rem}
+.section-tools{display:flex;gap:12px;justify-content:center;margin-bottom:24px}
+.section-tools button{background:none;border:1px solid #0f3460;color:#00d4ff;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:0.9rem}
+.section-tools button:hover,.section-tools button:focus-visible{border-color:#00d4ff;outline:none}
+.section-warning{color:#e94560;margin-bottom:16px;display:none}
 #quiz,#results{display:none}
 .progress-bar{background:#0f3460;border-radius:20px;height:8px;margin-bottom:20px;overflow:hidden}
 .progress-fill{background:linear-gradient(90deg,#00d4ff,#e94560);height:100%;border-radius:20px;transition:width 0.3s}
@@ -87,6 +98,13 @@ h1{text-align:center;color:#00d4ff;margin-bottom:8px;font-size:1.8rem}
 </button>
 </div>
 <div id="countSection">
+<h2 id="sectionsHeading">Which sections?</h2>
+<fieldset class="section-list" id="sectionList" aria-labelledby="sectionsHeading"></fieldset>
+<div class="section-tools">
+<button type="button" onclick="setAllSections(true)">Select all</button>
+<button type="button" onclick="setAllSections(false)">Clear all</button>
+</div>
+<p class="section-warning" id="sectionWarning" role="alert">Select at least one section to start.</p>
 <h2>How many questions?</h2>
 <p id="countHint"></p>
 <div class="preset-buttons" id="presetButtons"></div>

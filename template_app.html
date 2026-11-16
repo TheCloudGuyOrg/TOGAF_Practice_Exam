@@ -6,9 +6,30 @@ var exams = {
                  info: 'Real exam: 8 scenario questions, 90 minutes, open book, pass mark 60% (24/40). ' +
                        'The real exam uses graduated scoring (5/3/1/0); this practice test marks only the best answer as correct.'}
 };
+// Sections match the study guide modules; keys are the "section" field in each question pool.
+var sections = {
+  foundation: [
+    {key: '0', name: 'Module 0: Introduction & Core Concepts (Part 0)'},
+    {key: '1', name: 'Module 1: Architecture Development Method (Part 1)'},
+    {key: '2', name: 'Module 2: ADM Techniques (Part 2)'},
+    {key: '3', name: 'Module 3: Applying the ADM (Part 3)'},
+    {key: '4', name: 'Module 4: Architecture Content (Part 4)'},
+    {key: '5', name: 'Module 5: EA Capability & Governance (Part 5)'}
+  ],
+  practitioner: [
+    {key: 'P1',  name: 'P1: Business Architecture Toolkit'},
+    {key: 'P2',  name: 'P2: Establishing, Running & Staffing the EA Practice'},
+    {key: 'P3',  name: 'P3: Agile & Digital Enterprise'},
+    {key: 'P4',  name: 'P4: Architecture Styles & Building Block Selection'},
+    {key: 'P5',  name: 'P5: Information Architecture'},
+    {key: 'P6',  name: 'P6: Risk, Security & Sustainability'},
+    {key: 'P7',  name: 'P7: Reference Models'},
+    {key: 'ADM', name: 'Core ADM scenarios (TOGAF Standard Parts 1\u20135)'}
+  ]
+};
 var LETTERS = ['A', 'B', 'C', 'D'];
 var currentExam = null, quizQuestions = [], currentIndex = 0, correctCount = 0,
-    totalQuestions = 10, answered = false, missed = [], answerMap = [];
+    totalQuestions = 10, answered = false, missed = [], answerMap = [], selectedSections = {};
 
 function el(id) { return document.getElementById(id); }
 function shuffle(a) {
@@ -23,14 +44,59 @@ function initSetup() {
   });
 }
 
+function sectionName(examKey, key) {
+  var s = sections[examKey].filter(function (x) { return x.key === key; })[0];
+  return s ? s.name : key;
+}
+function activePool() {
+  return pools[currentExam].filter(function (q) { return selectedSections[q.section]; });
+}
 function selectExam(key) {
   currentExam = key;
-  var ex = exams[key], poolSize = pools[key].length;
+  selectedSections = {};
   Object.keys(exams).forEach(function (k) { el('btn-' + k).setAttribute('aria-pressed', String(k === key)); });
-  el('subtitle').textContent = ex.name + ' (' + ex.code + ') \u2022 ' + poolSize + ' questions in pool';
+  var list = el('sectionList');
+  list.innerHTML = '';
+  sections[key].forEach(function (s) {
+    var n = pools[key].filter(function (q) { return q.section === s.key; }).length;
+    if (!n) return;
+    selectedSections[s.key] = true;
+    var lab = document.createElement('label');
+    lab.className = 'section-item';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = true;
+    cb.value = s.key;
+    cb.onchange = function () { selectedSections[s.key] = cb.checked; updateCount(); };
+    var name = document.createElement('span');
+    name.className = 'section-name';
+    name.textContent = s.name;
+    var count = document.createElement('span');
+    count.className = 'section-count';
+    count.textContent = n + (n === 1 ? ' question' : ' questions');
+    lab.appendChild(cb);
+    lab.appendChild(name);
+    lab.appendChild(count);
+    list.appendChild(lab);
+  });
+  el('countSection').style.display = 'block';
+  updateCount();
+}
+function setAllSections(on) {
+  var boxes = el('sectionList').querySelectorAll('input');
+  for (var i = 0; i < boxes.length; i++) { boxes[i].checked = on; selectedSections[boxes[i].value] = on; }
+  updateCount();
+}
+function updateCount() {
+  var ex = exams[currentExam], poolSize = activePool().length;
+  var all = poolSize === pools[currentExam].length;
+  el('subtitle').textContent = ex.name + ' (' + ex.code + ') \u2022 ' + poolSize + ' questions ' +
+    (all ? 'in pool' : 'in selected sections');
+  el('sectionWarning').style.display = poolSize ? 'none' : 'block';
   el('countHint').textContent = 'The real exam has ' + ex.examSize + ' questions (pass mark ' + ex.passPct + '%). Choose a preset or enter a custom number.';
   var pb = el('presetButtons');
   pb.innerHTML = '';
+  if (!poolSize) return;
   ex.presets.filter(function (n) { return n < poolSize; }).concat([poolSize]).forEach(function (n) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -41,13 +107,13 @@ function selectExam(key) {
   });
   var ci = el('customCount');
   ci.max = poolSize;
-  ci.value = ex.examSize;
-  el('countSection').style.display = 'block';
+  ci.value = Math.min(ex.examSize, poolSize);
 }
 
 function startQuiz(count) {
   if (!currentExam) return;
-  var pool = pools[currentExam];
+  var pool = activePool();
+  if (!pool.length) { show('setup'); el('sectionWarning').style.display = 'block'; return; }
   count = Math.max(1, Math.min(count || exams[currentExam].examSize, pool.length));
   totalQuestions = count;
   quizQuestions = shuffle(pool.slice()).slice(0, count);
@@ -59,7 +125,7 @@ function startQuiz(count) {
 function showQuestion() {
   var q = quizQuestions[currentIndex];
   answered = false;
-  el('questionId').textContent = exams[currentExam].name + ' \u2022 ' + q.id;
+  el('questionId').textContent = exams[currentExam].name + ' \u2022 ' + q.id + ' \u2022 ' + sectionName(currentExam, q.section);
   el('questionText').textContent = q.question;
   el('questionCounter').textContent = 'Question ' + (currentIndex + 1) + ' of ' + totalQuestions;
   el('scoreTracker').textContent = 'Score: ' + correctCount + '/' + currentIndex;
@@ -162,7 +228,7 @@ function showResults() {
   missed.forEach(function (m) {
     var item = document.createElement('div');
     item.className = 'review-item';
-    addLine(item, 'q-id', m.question.id);
+    addLine(item, 'q-id', m.question.id + ' \u2022 ' + sectionName(currentExam, m.question.section));
     addLine(item, 'q-text', m.question.question);
     addLine(item, 'your-answer', 'Your answer: ' + LETTERS[m.answerMap.indexOf(m.selected)] + ' - ' + m.question.answers[m.selected]);
     addLine(item, 'correct-answer', 'Correct: ' + LETTERS[m.answerMap.indexOf(m.question.correct)] + ' - ' + m.question.answers[m.question.correct]);

@@ -28,6 +28,17 @@ h1{text-align:center;color:#00d4ff;margin-bottom:8px;font-size:1.8rem}
 .custom-input button{background:#e94560;border:none;color:#fff;padding:10px 20px;border-radius:8px;font-size:1rem;cursor:pointer}
 .custom-input button:hover,.custom-input button:focus-visible{background:#ff6b6b;outline:none}
 #countSection{display:none;padding-top:24px;border-top:1px solid #0f3460}
+.section-list{border:none;text-align:left;margin:0 auto 16px;max-width:560px;display:flex;flex-direction:column;gap:8px}
+.section-item{display:flex;align-items:center;gap:12px;background:#1a1a2e;border:2px solid #0f3460;border-radius:8px;padding:10px 14px;cursor:pointer}
+.section-item:has(input:checked){border-color:#00d4ff}
+.section-item:focus-within{outline:2px solid #fff}
+.section-item input{width:18px;height:18px;accent-color:#00d4ff;flex:0 0 auto}
+.section-item .section-name{flex:1;color:#e0e0e0}
+.section-item .section-count{color:#888;font-size:0.85rem}
+.section-tools{display:flex;gap:12px;justify-content:center;margin-bottom:24px}
+.section-tools button{background:none;border:1px solid #0f3460;color:#00d4ff;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:0.9rem}
+.section-tools button:hover,.section-tools button:focus-visible{border-color:#00d4ff;outline:none}
+.section-warning{color:#e94560;margin-bottom:16px;display:none}
 #quiz,#results{display:none}
 .progress-bar{background:#0f3460;border-radius:20px;height:8px;margin-bottom:20px;overflow:hidden}
 .progress-fill{background:linear-gradient(90deg,#00d4ff,#e94560);height:100%;border-radius:20px;transition:width 0.3s}
@@ -87,6 +98,13 @@ h1{text-align:center;color:#00d4ff;margin-bottom:8px;font-size:1.8rem}
 </button>
 </div>
 <div id="countSection">
+<h2 id="sectionsHeading">Which sections?</h2>
+<fieldset class="section-list" id="sectionList" aria-labelledby="sectionsHeading"></fieldset>
+<div class="section-tools">
+<button type="button" onclick="setAllSections(true)">Select all</button>
+<button type="button" onclick="setAllSections(false)">Clear all</button>
+</div>
+<p class="section-warning" id="sectionWarning" role="alert">Select at least one section to start.</p>
 <h2>How many questions?</h2>
 <p id="countHint"></p>
 <div class="preset-buttons" id="presetButtons"></div>
@@ -131,6 +149,7 @@ var pools = {
 [
   {
     "id": "F001",
+    "section": "0",
     "correct": 0,
     "refs": "",
     "question": "Which statement best describes the structure of the TOGAF Standard, 10th Edition?",
@@ -145,6 +164,7 @@ var pools = {
   },
   {
     "id": "F002",
+    "section": "0",
     "correct": 0,
     "refs": "",
     "question": "Which set lists the four architecture domains commonly accepted in TOGAF?",
@@ -159,6 +179,7 @@ var pools = {
   },
   {
     "id": "F003",
+    "section": "0",
     "correct": 2,
     "refs": "",
     "question": "Which TOGAF architecture domains together make up the Information Systems Architectures?",
@@ -173,6 +194,7 @@ var pools = {
   },
   {
     "id": "F004",
+    "section": "0",
     "correct": 1,
     "refs": "",
     "question": "What is the relationship between deliverables, artifacts, and building blocks?",
@@ -187,6 +209,7 @@ var pools = {
   },
   {
     "id": "F005",
+    "section": "0",
     "correct": 1,
     "refs": "",
     "question": "Which is the best description of an artifact in TOGAF?",
@@ -201,6 +224,7 @@ var pools = {
   },
   {
     "id": "F006",
+    "section": "0",
     "correct": 3,
     "refs": "",
     "question": "Which abstraction level answers the question \"With what assets will we implement this?\"",
@@ -215,6 +239,7 @@ var pools = {
   },
   {
     "id": "F007",
+    "section": "0",
     "correct": 1,
     "refs": "",
     "question": "What is a viewpoint?",
@@ -229,6 +254,7 @@ var pools = {
   },
   {
     "id": "F008",
+    "section": "0",
     "correct": 0,
     "refs": "",
     "question": "Which describes the Enterprise Continuum?",
@@ -243,6 +269,7 @@ var pools = {
   },
   {
     "id": "F009",
+    "section": "0",
     "correct": 0,
     "refs": "",
     "question": "In TOGAF, an \"enterprise\" is best defined as:",
@@ -257,6 +284,7 @@ var pools = {
   },
   {
     "id": "F010",
+    "section": "0",
     "correct": 3,
     "refs": "",
     "question": "What does an Architecture Building Block (ABB) primarily describe?",
@@ -271,6 +299,7 @@ var pools = {
   },
   {
     "id": "F011",
+    "section": "0",
     "correct": 0,
     "refs": "",
     "question": "Which statement about the Enterprise Architecture Services described in Part 0 is correct?",
@@ -285,6 +314,7 @@ var pools = {
   },
   {
     "id": "F012",
+    "section": "0",
     "correct": 0,
     "refs": "",
     "question": "What is the Open Group vision that TOGAF is intended to support?",
@@ -299,6 +329,7 @@ var pools = {
   },
   {
     "id": "F013",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which phase has, as a key objective, obtaining approval for a Statement of Architecture Work?",
@@ -313,6 +344,7 @@ var pools = {
   },
   {
     "id": "F014",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "In which phase are Architecture Principles first defined?",
@@ -327,6 +359,7 @@ var pools = {
   },
   {
     "id": "F015",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "Which step comes immediately after \"Define candidate roadmap components\" in Phases B, C, and D?",
@@ -341,6 +374,7 @@ var pools = {
   },
   {
     "id": "F016",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which phase generates the initial complete version of the Architecture Roadmap?",
@@ -355,6 +389,7 @@ var pools = {
   },
   {
     "id": "F017",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which phase assigns business value to each work package and prioritizes migration projects using cost/benefit assessment?",
@@ -369,6 +404,7 @@ var pools = {
   },
   {
     "id": "F018",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "In which phase is the Architecture Contract signed?",
@@ -383,6 +419,7 @@ var pools = {
   },
   {
     "id": "F019",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "What is the key output of the Requirements Management process?",
@@ -397,6 +434,7 @@ var pools = {
   },
   {
     "id": "F020",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "A proposed change will affect several stakeholder groups and requires new investment to create new value. How would Phase H typically classify it?",
@@ -411,6 +449,7 @@ var pools = {
   },
   {
     "id": "F021",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "Which of the following is NOT one of the four dimensions used to scope an architecture effort?",
@@ -425,6 +464,7 @@ var pools = {
   },
   {
     "id": "F022",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which statement about Requirements Management is correct?",
@@ -439,6 +479,7 @@ var pools = {
   },
   {
     "id": "F023",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which phase's objectives include ensuring that the EA Capability meets current requirements?",
@@ -453,6 +494,7 @@ var pools = {
   },
   {
     "id": "F024",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "In which phase are Transition Architectures first identified?",
@@ -467,6 +509,7 @@ var pools = {
   },
   {
     "id": "F025",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which deliverable is the primary input that triggers Phase A?",
@@ -481,6 +524,7 @@ var pools = {
   },
   {
     "id": "F026",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "What is the focus of the Application Architecture part of Phase C?",
@@ -495,6 +539,7 @@ var pools = {
   },
   {
     "id": "F027",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "In which phase do the Architecture Definition Document and Architecture Requirements Specification become final?",
@@ -509,6 +554,7 @@ var pools = {
   },
   {
     "id": "F028",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "Which are the four components of the TOGAF template for an Architecture Principle?",
@@ -523,6 +569,7 @@ var pools = {
   },
   {
     "id": "F029",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "Which is NOT one of the five criteria for a good set of Architecture Principles?",
@@ -537,6 +584,7 @@ var pools = {
   },
   {
     "id": "F030",
+    "section": "2",
     "correct": 1,
     "refs": "",
     "question": "Who normally approves Architecture Principles?",
@@ -551,6 +599,7 @@ var pools = {
   },
   {
     "id": "F031",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "A stakeholder has high power but low interest in the architecture. What is the recommended approach?",
@@ -565,6 +614,7 @@ var pools = {
   },
   {
     "id": "F032",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "In a gap analysis matrix, a Baseline building block that has no corresponding Target building block should be:",
@@ -579,6 +629,7 @@ var pools = {
   },
   {
     "id": "F033",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "Which degree of information interoperability is characterized by sharing information with common semantics so meaning is preserved?",
@@ -593,6 +644,7 @@ var pools = {
   },
   {
     "id": "F034",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "The Business Transformation Readiness Assessment technique is based on which program?",
@@ -607,6 +659,7 @@ var pools = {
   },
   {
     "id": "F035",
+    "section": "2",
     "correct": 1,
     "refs": "",
     "question": "In which ADM phase is a business transformation readiness assessment first carried out?",
@@ -621,6 +674,7 @@ var pools = {
   },
   {
     "id": "F036",
+    "section": "2",
     "correct": 1,
     "refs": "",
     "question": "What term describes the risk that remains after mitigation actions have been taken?",
@@ -635,6 +689,7 @@ var pools = {
   },
   {
     "id": "F037",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "In which phase is risk monitoring typically conducted as part of governance?",
@@ -649,6 +704,7 @@ var pools = {
   },
   {
     "id": "F038",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "In TOGAF, which statement about patterns is correct?",
@@ -663,6 +719,7 @@ var pools = {
   },
   {
     "id": "F039",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "What is the first part of the Architecture Alternatives and Trade-Offs method?",
@@ -677,6 +734,7 @@ var pools = {
   },
   {
     "id": "F040",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "Which ADM phases form the Transition Planning iteration cycle?",
@@ -691,6 +749,7 @@ var pools = {
   },
   {
     "id": "F041",
+    "section": "3",
     "correct": 0,
     "refs": "",
     "question": "Which iteration cycle groups the Preliminary Phase and Phase A?",
@@ -705,6 +764,7 @@ var pools = {
   },
   {
     "id": "F042",
+    "section": "3",
     "correct": 3,
     "refs": "",
     "question": "Which iteration cycle groups Phases G and H?",
@@ -719,6 +779,7 @@ var pools = {
   },
   {
     "id": "F043",
+    "section": "3",
     "correct": 3,
     "refs": "",
     "question": "An enterprise has a well-understood baseline and broadly agreed high-level target. Which approach is generally most valuable?",
@@ -733,6 +794,7 @@ var pools = {
   },
   {
     "id": "F044",
+    "section": "3",
     "correct": 0,
     "refs": "",
     "question": "Which is the appropriate approach where business units have been highly autonomous and the current state is not well understood?",
@@ -747,6 +809,7 @@ var pools = {
   },
   {
     "id": "F045",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "Which class of architecture engagement provides design governance to change initiatives?",
@@ -761,6 +824,7 @@ var pools = {
   },
   {
     "id": "F046",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "Which level of the Architecture Landscape provides an organizing framework for operational and change activity across the whole enterprise over a long horizon?",
@@ -775,6 +839,7 @@ var pools = {
   },
   {
     "id": "F047",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "Which level of architecture is typically used to develop a roadmap for a particular portfolio or program?",
@@ -789,6 +854,7 @@ var pools = {
   },
   {
     "id": "F048",
+    "section": "3",
     "correct": 0,
     "refs": "",
     "question": "Which is NOT a classification criterion TOGAF uses for partitioning architectures?",
@@ -803,6 +869,7 @@ var pools = {
   },
   {
     "id": "F049",
+    "section": "3",
     "correct": 3,
     "refs": "",
     "question": "Why would an enterprise partition its architecture?",
@@ -817,6 +884,7 @@ var pools = {
   },
   {
     "id": "F050",
+    "section": "3",
     "correct": 0,
     "refs": "",
     "question": "What is the main purpose of the Architecture Development iteration cycle?",
@@ -831,6 +899,7 @@ var pools = {
   },
   {
     "id": "F051",
+    "section": "3",
     "correct": 3,
     "refs": "",
     "question": "How should TOGAF be used with a specific architecture style such as microservices?",
@@ -845,6 +914,7 @@ var pools = {
   },
   {
     "id": "F052",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "Which three categories classify TOGAF architectural artifacts?",
@@ -859,6 +929,7 @@ var pools = {
   },
   {
     "id": "F053",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which part of the Architecture Repository holds the standards with which new architectures must comply?",
@@ -873,6 +944,7 @@ var pools = {
   },
   {
     "id": "F054",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which part of the Architecture Repository records compliance assessments and dispensations?",
@@ -887,6 +959,7 @@ var pools = {
   },
   {
     "id": "F055",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "In the Architecture Continuum, which classification is most generic?",
@@ -901,6 +974,7 @@ var pools = {
   },
   {
     "id": "F056",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "What does the Solutions Continuum represent?",
@@ -915,6 +989,7 @@ var pools = {
   },
   {
     "id": "F057",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "In which phase is the Solution Concept diagram typically produced?",
@@ -929,6 +1004,7 @@ var pools = {
   },
   {
     "id": "F058",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "The Data Dissemination diagram belongs to which phase?",
@@ -943,6 +1019,7 @@ var pools = {
   },
   {
     "id": "F059",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "Which of the following is a characteristic of a good building block?",
@@ -957,6 +1034,7 @@ var pools = {
   },
   {
     "id": "F060",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "What is the purpose of the TOGAF Enterprise Metamodel?",
@@ -971,6 +1049,7 @@ var pools = {
   },
   {
     "id": "F061",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "Where is an Organization-Specific Metamodel typically established?",
@@ -985,6 +1064,7 @@ var pools = {
   },
   {
     "id": "F062",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "Which content framework category captures roadmaps and binding statements used to steer implementation?",
@@ -999,6 +1079,7 @@ var pools = {
   },
   {
     "id": "F063",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "Which artifact belongs to Phase D?",
@@ -1013,6 +1094,7 @@ var pools = {
   },
   {
     "id": "F064",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "What is the difference between an ABB and an SBB?",
@@ -1027,6 +1109,7 @@ var pools = {
   },
   {
     "id": "F065",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "Which list matches TOGAF's characteristics of good governance?",
@@ -1041,6 +1124,7 @@ var pools = {
   },
   {
     "id": "F066",
+    "section": "5",
     "correct": 3,
     "refs": "",
     "question": "An implementation implements all the features of the architecture specification correctly, plus some additional features not in the specification. What is its level of conformance?",
@@ -1055,6 +1139,7 @@ var pools = {
   },
   {
     "id": "F067",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "An implementation implements some of the specification's features correctly and nothing outside the specification. What is its level?",
@@ -1069,6 +1154,7 @@ var pools = {
   },
   {
     "id": "F068",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Which governance process handles requests to deviate temporarily from the architecture?",
@@ -1083,6 +1169,7 @@ var pools = {
   },
   {
     "id": "F069",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "Which is a responsibility of the Architecture Board?",
@@ -1097,6 +1184,7 @@ var pools = {
   },
   {
     "id": "F070",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "What is an Architecture Contract?",
@@ -1111,6 +1199,7 @@ var pools = {
   },
   {
     "id": "F071",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Which role administers the architecture compliance review process?",
@@ -1125,6 +1214,7 @@ var pools = {
   },
   {
     "id": "F072",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "Why does the Architecture Governance Framework separate process, content, and context?",
@@ -1139,6 +1229,7 @@ var pools = {
   },
   {
     "id": "F073",
+    "section": "5",
     "correct": 0,
     "refs": "",
     "question": "Which is the primary goal of an Architecture Compliance review?",
@@ -1153,6 +1244,7 @@ var pools = {
   },
   {
     "id": "F074",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Which statement about the size of an Architecture Board is consistent with TOGAF guidance?",
@@ -1167,6 +1259,7 @@ var pools = {
   },
   {
     "id": "F075",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "How does TOGAF suggest establishing an EA Capability?",
@@ -1181,6 +1274,7 @@ var pools = {
   },
   {
     "id": "F076",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Which level of conformance applies when an implementation implements a specification feature, but not in accordance with the specification?",
@@ -1195,6 +1289,7 @@ var pools = {
   },
   {
     "id": "F077",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which ADM phase establishes the Architecture Vision and the Statement of Architecture Work?",
@@ -1209,6 +1304,7 @@ var pools = {
   },
   {
     "id": "F078",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which ADM phase is concerned with the Business Architecture?",
@@ -1223,6 +1319,7 @@ var pools = {
   },
   {
     "id": "F079",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Phase C of the ADM addresses which architecture domains?",
@@ -1237,6 +1334,7 @@ var pools = {
   },
   {
     "id": "F080",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which ADM phase develops the Technology Architecture?",
@@ -1251,6 +1349,7 @@ var pools = {
   },
   {
     "id": "F081",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which ADM phase identifies major work packages and Transition Architectures?",
@@ -1265,6 +1364,7 @@ var pools = {
   },
   {
     "id": "F082",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which ADM phase produces the detailed Implementation and Migration Plan?",
@@ -1279,6 +1379,7 @@ var pools = {
   },
   {
     "id": "F083",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which ADM phase provides architectural oversight of implementation?",
@@ -1293,6 +1394,7 @@ var pools = {
   },
   {
     "id": "F084",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which ADM phase manages changes to the architecture after deployment?",
@@ -1307,6 +1409,7 @@ var pools = {
   },
   {
     "id": "F085",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "What process operates continuously throughout all ADM phases?",
@@ -1321,6 +1424,7 @@ var pools = {
   },
   {
     "id": "F086",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which phase establishes the organization's architecture capability and tailors the ADM?",
@@ -1335,6 +1439,7 @@ var pools = {
   },
   {
     "id": "F087",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "What is an Architecture Building Block (ABB)?",
@@ -1349,6 +1454,7 @@ var pools = {
   },
   {
     "id": "F088",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "What is a Solution Building Block (SBB)?",
@@ -1363,6 +1469,7 @@ var pools = {
   },
   {
     "id": "F089",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "What does the Enterprise Continuum provide?",
@@ -1377,6 +1484,7 @@ var pools = {
   },
   {
     "id": "F090",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "What is held in the Architecture Repository?",
@@ -1391,6 +1499,7 @@ var pools = {
   },
   {
     "id": "F091",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "What is the purpose of an Architecture Principle?",
@@ -1405,6 +1514,7 @@ var pools = {
   },
   {
     "id": "F092",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "Which document formally authorizes the architecture project and defines scope?",
@@ -1419,6 +1529,7 @@ var pools = {
   },
   {
     "id": "F093",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "Which deliverable triggers the start of an architecture engagement?",
@@ -1433,6 +1544,7 @@ var pools = {
   },
   {
     "id": "F094",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "What does an Architecture Contract govern?",
@@ -1447,6 +1559,7 @@ var pools = {
   },
   {
     "id": "F095",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "What is a 'view' in TOGAF terms?",
@@ -1461,6 +1574,7 @@ var pools = {
   },
   {
     "id": "F096",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "What is a 'viewpoint'?",
@@ -1475,6 +1589,7 @@ var pools = {
   },
   {
     "id": "F097",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "What is the purpose of a Stakeholder Map?",
@@ -1489,6 +1604,7 @@ var pools = {
   },
   {
     "id": "F098",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "What is gap analysis used for in the ADM?",
@@ -1503,6 +1619,7 @@ var pools = {
   },
   {
     "id": "F099",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "What is a Transition Architecture?",
@@ -1517,6 +1634,7 @@ var pools = {
   },
   {
     "id": "F100",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "What is the role of the Architecture Board?",
@@ -1531,6 +1649,7 @@ var pools = {
   },
   {
     "id": "F101",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "What is a 'dispensation' in architecture governance?",
@@ -1545,6 +1664,7 @@ var pools = {
   },
   {
     "id": "F102",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "What is architecture partitioning used for?",
@@ -1559,6 +1679,7 @@ var pools = {
   },
   {
     "id": "F103",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "What is the TOGAF Content Framework?",
@@ -1573,6 +1694,7 @@ var pools = {
   },
   {
     "id": "F104",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "What is a 'concern' in TOGAF?",
@@ -1587,6 +1709,7 @@ var pools = {
   },
   {
     "id": "F105",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which best describes 'capability-based planning'?",
@@ -1601,6 +1724,7 @@ var pools = {
   },
   {
     "id": "F106",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "What is a Business Capability?",
@@ -1615,6 +1739,7 @@ var pools = {
   },
   {
     "id": "F107",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "What is a value stream?",
@@ -1629,6 +1754,7 @@ var pools = {
   },
   {
     "id": "F108",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "What is the Architecture Definition Document (ADD)?",
@@ -1643,6 +1769,7 @@ var pools = {
   },
   {
     "id": "F109",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "What is the Architecture Requirements Specification?",
@@ -1657,6 +1784,7 @@ var pools = {
   },
   {
     "id": "F110",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "Why tailor the ADM?",
@@ -1671,6 +1799,7 @@ var pools = {
   },
   {
     "id": "F111",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which phase confirms the Baseline Business Architecture?",
@@ -1685,6 +1814,7 @@ var pools = {
   },
   {
     "id": "F112",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "What is the main output of Phase A?",
@@ -1699,6 +1829,7 @@ var pools = {
   },
   {
     "id": "F113",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which is a key relationship for Requirements Management?",
@@ -1713,6 +1844,7 @@ var pools = {
   },
   {
     "id": "F114",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "What does 'interoperability' refer to in architecture?",
@@ -1727,6 +1859,7 @@ var pools = {
   },
   {
     "id": "F115",
+    "section": "0",
     "correct": 1,
     "refs": "",
     "question": "What is a 'baseline' architecture?",
@@ -1741,6 +1874,7 @@ var pools = {
   },
   {
     "id": "F116",
+    "section": "0",
     "correct": 3,
     "refs": "",
     "question": "What is a 'target' architecture?",
@@ -1755,6 +1889,7 @@ var pools = {
   },
   {
     "id": "F117",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "What governs how a view is constructed?",
@@ -1769,6 +1904,7 @@ var pools = {
   },
   {
     "id": "F118",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "What is the primary benefit of reusing ABBs/SBBs?",
@@ -1783,6 +1919,7 @@ var pools = {
   },
   {
     "id": "F119",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Who typically sponsors an architecture engagement?",
@@ -1797,6 +1934,7 @@ var pools = {
   },
   {
     "id": "F120",
+    "section": "2",
     "correct": 1,
     "refs": "",
     "question": "What is the purpose of the Communications Plan?",
@@ -1811,6 +1949,7 @@ var pools = {
   },
   {
     "id": "F121",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "What does 'conformance' mean in governance?",
@@ -1825,6 +1964,7 @@ var pools = {
   },
   {
     "id": "F122",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "What is the main concern of Phase D?",
@@ -1839,6 +1979,7 @@ var pools = {
   },
   {
     "id": "F123",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "What is the main concern of Phase F?",
@@ -1853,6 +1994,7 @@ var pools = {
   },
   {
     "id": "F124",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "What is an artifact in the Content Framework?",
@@ -1867,6 +2009,7 @@ var pools = {
   },
   {
     "id": "F125",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "What is a catalog (artifact type)?",
@@ -1881,6 +2024,7 @@ var pools = {
   },
   {
     "id": "F126",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "What is a matrix (artifact type)?",
@@ -1895,6 +2039,7 @@ var pools = {
   },
   {
     "id": "F127",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "Which best describes 'risk' handling in the ADM?",
@@ -1909,6 +2054,7 @@ var pools = {
   },
   {
     "id": "F128",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "What is a key reason to define Architecture Principles early?",
@@ -1923,6 +2069,7 @@ var pools = {
   },
   {
     "id": "F129",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "Which ADM phase would you revisit to handle a major change that re-architects the enterprise?",
@@ -1937,6 +2084,7 @@ var pools = {
   },
   {
     "id": "F130",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "What is the relationship between ABBs and SBBs?",
@@ -1951,6 +2099,7 @@ var pools = {
   },
   {
     "id": "F131",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "What is the purpose of a compliance review?",
@@ -1965,6 +2114,7 @@ var pools = {
   },
   {
     "id": "F132",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "Which statement about the ADM is correct?",
@@ -1979,6 +2129,7 @@ var pools = {
   },
   {
     "id": "F133",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "What is the main value of Transition Architectures?",
@@ -1993,6 +2144,7 @@ var pools = {
   },
   {
     "id": "F134",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "What does the Preliminary Phase define regarding governance?",
@@ -2007,6 +2159,7 @@ var pools = {
   },
   {
     "id": "F135",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which of the following is NOT an output of the Preliminary Phase?",
@@ -2021,6 +2174,7 @@ var pools = {
   },
   {
     "id": "F136",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which deliverable established in the Preliminary Phase defines the rules that govern the architecture practice?",
@@ -2035,6 +2189,7 @@ var pools = {
   },
   {
     "id": "F137",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which input to Phase A is mandatory rather than optional?",
@@ -2049,6 +2204,7 @@ var pools = {
   },
   {
     "id": "F138",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "What is the purpose of the Capability Assessment produced or refined in Phase A?",
@@ -2063,6 +2219,7 @@ var pools = {
   },
   {
     "id": "F139",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which artifact catalogs the business capabilities of an enterprise?",
@@ -2077,6 +2234,7 @@ var pools = {
   },
   {
     "id": "F140",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "Which best describes a Value Stream Stage?",
@@ -2091,6 +2249,7 @@ var pools = {
   },
   {
     "id": "F141",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "Which artifact shows the relationship between data entities and the business functions that consume them?",
@@ -2105,6 +2264,7 @@ var pools = {
   },
   {
     "id": "F142",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which catalog enumerates the application components present in the enterprise?",
@@ -2119,6 +2279,7 @@ var pools = {
   },
   {
     "id": "F143",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which catalog records the technology standards the enterprise has committed to?",
@@ -2133,6 +2294,7 @@ var pools = {
   },
   {
     "id": "F144",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "What is the purpose of the Consolidated Gaps, Solutions and Dependencies Matrix?",
@@ -2147,6 +2309,7 @@ var pools = {
   },
   {
     "id": "F145",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "Which of the following is one of the three basic implementation approaches discussed in Phase E?",
@@ -2161,6 +2324,7 @@ var pools = {
   },
   {
     "id": "F146",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "What is the role of the Implementation and Migration Plan?",
@@ -2175,6 +2339,7 @@ var pools = {
   },
   {
     "id": "F147",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "During Phase G, which document binds the delivery organization to deliver in conformance with the architecture?",
@@ -2189,6 +2354,7 @@ var pools = {
   },
   {
     "id": "F148",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "Which governance mechanism formally assesses whether an implementation conforms to its architecture?",
@@ -2203,6 +2369,7 @@ var pools = {
   },
   {
     "id": "F149",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which classification of change normally triggers a new ADM cycle starting at the Architecture Vision?",
@@ -2217,6 +2384,7 @@ var pools = {
   },
   {
     "id": "F150",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which artifact captures requirements that the architecture is expected to satisfy?",
@@ -2231,6 +2399,7 @@ var pools = {
   },
   {
     "id": "F151",
+    "section": "2",
     "correct": 1,
     "refs": "",
     "question": "What is the primary purpose of a Business Transformation Readiness Assessment?",
@@ -2245,6 +2414,7 @@ var pools = {
   },
   {
     "id": "F152",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "What is a Business Scenario used for in the ADM?",
@@ -2259,6 +2429,7 @@ var pools = {
   },
   {
     "id": "F153",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "How does TOGAF treat security in architecture development?",
@@ -2273,6 +2444,7 @@ var pools = {
   },
   {
     "id": "F154",
+    "section": "3",
     "correct": 3,
     "refs": "",
     "question": "Which three levels are typically used to organize the Architecture Landscape?",
@@ -2287,6 +2459,7 @@ var pools = {
   },
   {
     "id": "F155",
+    "section": "3",
     "correct": 0,
     "refs": "",
     "question": "Which iteration cycle within the ADM repeatedly executes Phases B, C and D to develop target architectures?",
@@ -2301,6 +2474,7 @@ var pools = {
   },
   {
     "id": "F156",
+    "section": "3",
     "correct": 1,
     "refs": "",
     "question": "Which iteration cycle iterates between Phases E and F?",
@@ -2315,6 +2489,7 @@ var pools = {
   },
   {
     "id": "F157",
+    "section": "3",
     "correct": 1,
     "refs": "",
     "question": "Which of the following is a partitioning criterion identified in TOGAF for organising architectures?",
@@ -2329,6 +2504,7 @@ var pools = {
   },
   {
     "id": "F158",
+    "section": "3",
     "correct": 0,
     "refs": "",
     "question": "In TOGAF architecture partitioning, what does 'subject matter' (breadth) typically classify architectures by?",
@@ -2343,6 +2519,7 @@ var pools = {
   },
   {
     "id": "F159",
+    "section": "4",
     "correct": 0,
     "refs": "",
     "question": "Which part of the Architecture Repository holds generic reusable guidance such as reference models and patterns?",
@@ -2357,6 +2534,7 @@ var pools = {
   },
   {
     "id": "F160",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which part of the Architecture Repository records governance activity (agendas, decisions, dispensations)?",
@@ -2371,6 +2549,7 @@ var pools = {
   },
   {
     "id": "F161",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which part of the Architecture Repository holds the standards the enterprise must comply with?",
@@ -2385,6 +2564,7 @@ var pools = {
   },
   {
     "id": "F162",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Where in the Architecture Repository are authorized architecture requirements held?",
@@ -2399,6 +2579,7 @@ var pools = {
   },
   {
     "id": "F163",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "Which part of the Architecture Repository represents the architectures themselves at Strategic, Segment and Capability levels?",
@@ -2413,6 +2594,7 @@ var pools = {
   },
   {
     "id": "F164",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "In the Enterprise Continuum, which end represents the most generic, reusable architectural assets?",
@@ -2427,6 +2609,7 @@ var pools = {
   },
   {
     "id": "F165",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "How are the Architecture Continuum and Solutions Continuum related?",
@@ -2441,6 +2624,7 @@ var pools = {
   },
   {
     "id": "F166",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Which of the following is NOT one of the levels of architecture conformance defined by TOGAF?",
@@ -2455,6 +2639,7 @@ var pools = {
   },
   {
     "id": "F167",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Who typically sponsors the Architecture Board?",
@@ -2469,6 +2654,7 @@ var pools = {
   },
   {
     "id": "F168",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "In TOGAF risk management, what is 'residual risk'?",
@@ -2483,6 +2669,7 @@ var pools = {
   },
   {
     "id": "F169",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which TOGAF concept describes the entities, attributes and relationships used to structure architectural information?",
@@ -2497,6 +2684,7 @@ var pools = {
   },
   {
     "id": "F170",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "In the Power/Interest stakeholder matrix used to support stakeholder management, which group must be 'managed closely'?",
@@ -2511,6 +2699,7 @@ var pools = {
   },
   {
     "id": "F171",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "What is the purpose of the Stakeholder Matrix?",
@@ -2525,6 +2714,7 @@ var pools = {
   },
   {
     "id": "F172",
+    "section": "2",
     "correct": 1,
     "refs": "",
     "question": "What is an Interoperability Requirement?",
@@ -2539,6 +2729,7 @@ var pools = {
   },
   {
     "id": "F173",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "Which is true of the Architecture Vision document?",
@@ -2553,6 +2744,7 @@ var pools = {
   },
   {
     "id": "F174",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which best describes the relationship of Requirements Management to the ADM phases?",
@@ -2567,6 +2759,7 @@ var pools = {
   },
   {
     "id": "F175",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "Which of the following is an explicit purpose of tailoring the ADM?",
@@ -2581,6 +2774,7 @@ var pools = {
   },
   {
     "id": "F176",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which Phase B technique helps prioritise capability investment by linking capabilities to outcomes?",
@@ -2595,6 +2789,7 @@ var pools = {
   },
   {
     "id": "F177",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "Which best distinguishes architecture governance from architecture management?",
@@ -2609,6 +2804,7 @@ var pools = {
   },
   {
     "id": "F178",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Which of these is a typical outcome of an Architecture Compliance Review?",
@@ -2623,6 +2819,7 @@ var pools = {
   },
   {
     "id": "F179",
+    "section": "5",
     "correct": 1,
     "refs": "",
     "question": "Which best describes an Enterprise Architecture Capability?",
@@ -2637,6 +2834,7 @@ var pools = {
   },
   {
     "id": "F180",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "In which phase is the Communications Plan typically first established?",
@@ -2651,6 +2849,7 @@ var pools = {
   },
   {
     "id": "F181",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "Which best describes the levels of building block?",
@@ -2665,6 +2864,7 @@ var pools = {
   },
   {
     "id": "F182",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "Which Common Systems Architecture example is typically held in the Enterprise Continuum?",
@@ -2679,6 +2879,7 @@ var pools = {
   },
   {
     "id": "F183",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which is true of the Architecture Definition Document?",
@@ -2693,6 +2894,7 @@ var pools = {
   },
   {
     "id": "F184",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "What does the Implementation Factor Catalog capture?",
@@ -2707,6 +2909,7 @@ var pools = {
   },
   {
     "id": "F185",
+    "section": "4",
     "correct": 3,
     "refs": "",
     "question": "What does the Architecture Roadmap describe?",
@@ -2721,6 +2924,7 @@ var pools = {
   },
   {
     "id": "F186",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "Which is true of a dispensation in architecture governance?",
@@ -2735,6 +2939,7 @@ var pools = {
   },
   {
     "id": "F187",
+    "section": "4",
     "correct": 2,
     "refs": "",
     "question": "Which statement is true about ABBs and SBBs?",
@@ -2749,6 +2954,7 @@ var pools = {
   },
   {
     "id": "F188",
+    "section": "1",
     "correct": 0,
     "refs": "",
     "question": "Which best describes the focus of Phase E (Opportunities & Solutions)?",
@@ -2763,6 +2969,7 @@ var pools = {
   },
   {
     "id": "F189",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which is a key Phase G activity?",
@@ -2777,6 +2984,7 @@ var pools = {
   },
   {
     "id": "F190",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which of the following is a recognised category of architectural change handled in Phase H?",
@@ -2791,6 +2999,7 @@ var pools = {
   },
   {
     "id": "F191",
+    "section": "1",
     "correct": 3,
     "refs": "",
     "question": "Which is the correct order of ADM phases following Phase A?",
@@ -2805,6 +3014,7 @@ var pools = {
   },
   {
     "id": "F192",
+    "section": "1",
     "correct": 2,
     "refs": "",
     "question": "Which document is approved at the end of Phase A?",
@@ -2819,6 +3029,7 @@ var pools = {
   },
   {
     "id": "F193",
+    "section": "4",
     "correct": 1,
     "refs": "",
     "question": "Transition Architectures are described in which artifact?",
@@ -2833,6 +3044,7 @@ var pools = {
   },
   {
     "id": "F194",
+    "section": "0",
     "correct": 2,
     "refs": "",
     "question": "Where can practitioners find practical guidance that complements the TOGAF Standard?",
@@ -2847,6 +3059,7 @@ var pools = {
   },
   {
     "id": "F195",
+    "section": "2",
     "correct": 3,
     "refs": "",
     "question": "Which is a recommended structure for an Architecture Principle?",
@@ -2861,6 +3074,7 @@ var pools = {
   },
   {
     "id": "F196",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "Which technique helps ensure that architecture artifacts address stakeholder concerns?",
@@ -2875,6 +3089,7 @@ var pools = {
   },
   {
     "id": "F197",
+    "section": "1",
     "correct": 1,
     "refs": "",
     "question": "Which is a typical output of Phase D?",
@@ -2889,6 +3104,7 @@ var pools = {
   },
   {
     "id": "F198",
+    "section": "2",
     "correct": 0,
     "refs": "",
     "question": "Which TOGAF technique is used to identify what is missing between the Baseline and Target Architectures?",
@@ -2903,6 +3119,7 @@ var pools = {
   },
   {
     "id": "F199",
+    "section": "2",
     "correct": 1,
     "refs": "",
     "question": "During gap analysis, which of the following is a typical category of finding?",
@@ -2917,6 +3134,7 @@ var pools = {
   },
   {
     "id": "F200",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "In TOGAF risk management, what is 'initial risk'?",
@@ -2931,6 +3149,7 @@ var pools = {
   },
   {
     "id": "F201",
+    "section": "2",
     "correct": 2,
     "refs": "",
     "question": "Which is a typical artefact for tracking risk through the ADM?",
@@ -2945,6 +3164,7 @@ var pools = {
   },
   {
     "id": "F202",
+    "section": "3",
     "correct": 2,
     "refs": "",
     "question": "Which Architecture Landscape level is the longest-term and least detailed?",
@@ -2959,6 +3179,7 @@ var pools = {
   },
   {
     "id": "F203",
+    "section": "3",
     "correct": 1,
     "refs": "",
     "question": "Which Architecture Landscape level is short-term, highly detailed, and bounded by what one project can deliver?",
@@ -2973,6 +3194,7 @@ var pools = {
   },
   {
     "id": "F204",
+    "section": "5",
     "correct": 2,
     "refs": "",
     "question": "Which best describes the purpose of an EA Capability?",
@@ -2990,6 +3212,7 @@ var pools = {
 [
   {
     "id": "P001",
+    "section": "P1",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A regional insurer has started Phase B. Executives want to know \"where should we invest to improve claims customer experience?\" The architecture team has a 120-item list mixing process names (\"Validate Claim Form\"), department names (\"Claims Ops Team B\"), and applications (\"ClaimsPro\"). Stakeholders find it confusing. What is the best next step?",
@@ -3004,6 +3227,7 @@ var pools = {
   },
   {
     "id": "P002",
+    "section": "P1",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A retailer's CEO announces a shift from store-based sales to a subscription and marketplace model. The EA team is asked to start a new ADM cycle. Stakeholders disagree on what \"the new business\" is. Which approach is best in Phase A?",
@@ -3018,6 +3242,7 @@ var pools = {
   },
   {
     "id": "P003",
+    "section": "P1",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A public agency wants to understand why requirements for a new citizen-benefits portal keep changing. Workshops so far have produced feature wish-lists from IT. Business owners haven't articulated the problem or outcomes. What is the best recommendation?",
@@ -3032,6 +3257,7 @@ var pools = {
   },
   {
     "id": "P004",
+    "section": "P1",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A bank's data team proposes jumping directly to a physical data model for a new \"single customer view\". Business stakeholders can't agree on what \"customer\", \"party\", and \"account holder\" mean. What should the architect do first?",
@@ -3046,6 +3272,7 @@ var pools = {
   },
   {
     "id": "P005",
+    "section": "P1",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A manufacturer has a capability map and value streams. \"Order Fulfilment\" appears in three value streams (B2B orders, e-commerce, spare parts) and is realized very differently in each — different applications and teams. Planners keep double-counting investment. Which is the best technique?",
@@ -3060,6 +3287,7 @@ var pools = {
   },
   {
     "id": "P006",
+    "section": "P2",
     "correct": 0,
     "refs": "",
     "question": "Scenario: A logistics company appoints a new head of EA. The previous EA team produced detailed models nobody used and was disbanded. The CEO says, \"I want architecture that helps me decide the next three-year investment portfolio.\" What should the leader do first?",
@@ -3074,6 +3302,7 @@ var pools = {
   },
   {
     "id": "P007",
+    "section": "P2",
     "correct": 1,
     "refs": "",
     "question": "Scenario: Your architecture team routinely gets involved only when projects are about to go live, and is asked to \"sign off compliance\". Projects resent late findings; executives see EA as a blocker. Which diagnosis and remedy is best?",
@@ -3088,6 +3317,7 @@ var pools = {
   },
   {
     "id": "P008",
+    "section": "P2",
     "correct": 0,
     "refs": "",
     "question": "Scenario: The PMO wants architecture work to be planned and reported like other projects. The architects worry PM overhead will slow them down. What is the best approach?",
@@ -3102,6 +3332,7 @@ var pools = {
   },
   {
     "id": "P009",
+    "section": "P2",
     "correct": 2,
     "refs": "",
     "question": "Scenario: The CIO asks for evidence the EA practice is improving year on year. You've been asked to propose a measurement approach. Which is best?",
@@ -3116,6 +3347,7 @@ var pools = {
   },
   {
     "id": "P010",
+    "section": "P2",
     "correct": 3,
     "refs": "",
     "question": "Scenario: An organization is building a federated EA team. It needs to define roles for people working on the enterprise strategy, on business-unit portfolios, and on individual solutions, and to plan training. What is the best approach?",
@@ -3130,6 +3362,7 @@ var pools = {
   },
   {
     "id": "P011",
+    "section": "P3",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A fintech has 12 product teams working in two-week sprints. Teams duplicate customer onboarding services and integrations are breaking. The CTO fears that \"doing EA\" will slow teams down. What is the best approach?",
@@ -3144,6 +3377,7 @@ var pools = {
   },
   {
     "id": "P012",
+    "section": "P3",
     "correct": 0,
     "refs": "",
     "question": "Scenario: A five-person start-up is building its first product. An investor-appointed advisor suggests implementing the full TOGAF governance framework with an Architecture Board and repository. Which response is best aligned with TOGAF in the digital enterprise?",
@@ -3158,6 +3392,7 @@ var pools = {
   },
   {
     "id": "P013",
+    "section": "P3",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A hospital group wants to adopt AI-assisted diagnostics. Clinicians are enthusiastic, but there's no executive sponsor, regulatory constraints are unclear, and IT lacks ML operations skills. What should the architect do?",
@@ -3172,6 +3407,7 @@ var pools = {
   },
   {
     "id": "P014",
+    "section": "P3",
     "correct": 2,
     "refs": "",
     "question": "Scenario: An EA team wants to deliver the Architecture Vision faster for a new product line. Stakeholders are available only in short bursts. Which approach is best?",
@@ -3186,6 +3422,7 @@ var pools = {
   },
   {
     "id": "P015",
+    "section": "P4",
     "correct": 1,
     "refs": "",
     "question": "Scenario: An airline plans to break its monolithic booking system into microservices. Two product teams have already started building services with different databases shared across services, and different logging approaches. Operations is struggling. What should the architect do first?",
@@ -3200,6 +3437,7 @@ var pools = {
   },
   {
     "id": "P016",
+    "section": "P4",
     "correct": 3,
     "refs": "",
     "question": "Scenario: During Phase F for an MSA program, the PMO wants a full, fixed plan listing every microservice to be built over two years. What is the best response?",
@@ -3214,6 +3452,7 @@ var pools = {
   },
   {
     "id": "P017",
+    "section": "P4",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A bank must deliver (1) a regulatory reporting platform that must work first time, (2) a new mobile feature set in quarterly increments, and (3) a marketing campaign micro-site in two weeks. How should the architect configure building-block selection?",
@@ -3228,6 +3467,7 @@ var pools = {
   },
   {
     "id": "P018",
+    "section": "P4",
     "correct": 3,
     "refs": "",
     "question": "Scenario: In Phase B for an MSA initiative, architects are designing services around existing application modules (\"CustomerModule\", \"BillingModule\"). What is the best guidance?",
@@ -3242,6 +3482,7 @@ var pools = {
   },
   {
     "id": "P019",
+    "section": "P5",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A telco has customer data in billing, CRM, and network provisioning systems, with frequent duplicates. Leadership wants a single customer view but cannot tolerate disruption to operational systems this year. Which approach is best?",
@@ -3256,6 +3497,7 @@ var pools = {
   },
   {
     "id": "P020",
+    "section": "P5",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A data science team spends 60% of its time discovering what data exists and what it means. Different teams define \"active customer\" differently. The CDO asks the architects to help. What should the architects propose?",
@@ -3270,6 +3512,7 @@ var pools = {
   },
   {
     "id": "P021",
+    "section": "P5",
     "correct": 1,
     "refs": "",
     "question": "Scenario: Five business units each run their own BI stack, copying the same source data into separate stores. Reports disagree and costs are rising. Which approach is best for Phase F?",
@@ -3284,6 +3527,7 @@ var pools = {
   },
   {
     "id": "P022",
+    "section": "P6",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A retailer's architecture team completed Phases B–D for a new omnichannel platform. Only now has the CISO been invited, and she identifies major data-privacy and access-control gaps, which will delay launch. What should the architecture team change for future cycles?",
@@ -3298,6 +3542,7 @@ var pools = {
   },
   {
     "id": "P023",
+    "section": "P6",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A bank's board wants to compare investment options for fraud controls based on expected financial loss reduction. Which approach does the guide's ecosystem of standards best support?",
@@ -3312,6 +3557,7 @@ var pools = {
   },
   {
     "id": "P024",
+    "section": "P6",
     "correct": 3,
     "refs": "",
     "question": "Scenario: An organization commits to halving its digital carbon footprint in five years. The IT strategy team proposes just moving everything to the cloud. What is the best architecture response?",
@@ -3326,6 +3572,7 @@ var pools = {
   },
   {
     "id": "P025",
+    "section": "P7",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A national government is merging three agencies. Each has its own capability models with different terms. Ministers want a consolidated view of overlaps within six months. What is the best approach?",
@@ -3340,6 +3587,7 @@ var pools = {
   },
   {
     "id": "P026",
+    "section": "P7",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A mid-sized manufacturer says, \"We've digitized — all our forms are PDFs now — so we're a digital enterprise.\" The board wants to know what else is needed. What is the best architect response?",
@@ -3354,6 +3602,7 @@ var pools = {
   },
   {
     "id": "P027",
+    "section": "P7",
     "correct": 1,
     "refs": "",
     "question": "Scenario: An architecture team copies an industry reference model verbatim into its repository as its Target Business Architecture. What is the main problem, and the best fix?",
@@ -3368,6 +3617,7 @@ var pools = {
   },
   {
     "id": "P028",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Granite Bank is a commercial bank that is under pressure from its CIO to reduce the cost and operational risk created by a sprawl of inconsistent technologies that have accumulated across autonomous delivery teams. At the same time, the CIO is adamant that the organization must remain able to adopt promising new technologies quickly, because innovation is a competitive differentiator. Phases A through C are complete and approved, and the engagement is in Phase D, developing the Technology Architecture.\n\nSome delivery teams fear that standardization will be used to forbid any new technology, while infrastructure leaders fear that unrestricted choice will keep costs and risk high. The architect must reconcile these positions in the Technology Architecture.\n\nWhat is the most appropriate way for the architect to proceed?",
@@ -3382,6 +3632,7 @@ var pools = {
   },
   {
     "id": "P029",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Cobalt Energy is an energy utility that has been operating its current architecture stably for some time since go-live, with Phase H change management in place to monitor it. The executive team now decides to enter an entirely new, heavily regulated product line that the current architecture was never designed to support: it brings new compliance obligations, new external partners, new data, and new end-to-end processes. A change request capturing this decision has been submitted to the Architecture Board.\n\nSome board members want to treat it as a routine change to be absorbed into business-as-usual maintenance, while the sponsor wants clarity on what governance path the change should follow.\n\nHow should the architect advise the Architecture Board to handle this change?",
@@ -3396,6 +3647,7 @@ var pools = {
   },
   {
     "id": "P030",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Aurora Group is a diversified conglomerate that is undertaking a major transformation of a core regulated service. A key external regulator has signalled, informally, that it is concerned the transformation could inadvertently weaken several controls on which its supervision depends. The sponsoring executive, conscious of competitive pressure, is anxious to move quickly and is inclined to treat the regulator as a downstream approval rather than an active stakeholder. The engagement is in Phase A.\n\nThe architect judges that the regulator's concerns, if not addressed early, could later force expensive redesign or even block go-live.\n\nWhat is the best way for the architect to handle the regulator?",
@@ -3410,6 +3662,7 @@ var pools = {
   },
   {
     "id": "P031",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Vertex Pharma is a pharmaceutical company that has set a strategic goal to become the most responsive provider in its market, but its leadership team is presenting the Enterprise Architecture function with a long and growing list of proposed technology projects. The Preliminary Phase and Phase A are complete, an Architecture Vision has been agreed and approved, and the engagement has now entered Phase B. There is, however, no shared, structured view of which business capabilities are weak, which capabilities most directly enable the strategic goal, or how the proposed projects relate to one another.\n\nThe sponsor is keen to show early momentum and several executives are lobbying for their preferred projects to be funded first. The architect is concerned that funding projects in this way, without a capability view, will spread investment thinly and fail to move the strategic goal.\n\nAccording to TOGAF best practice for Phase B, what should the architect do?",
@@ -3424,6 +3677,7 @@ var pools = {
   },
   {
     "id": "P032",
+    "section": "ADM",
     "correct": 3,
     "refs": "",
     "question": "Helix Robotics is an industrial robotics company that is a highly regulated organization adopting the TOGAF Standard for Enterprise Architecture for the first time. It delivers software through autonomous agile teams, already mandates an industry reference model for parts of its domain, and has a leadership team that is openly wary of anything it perceives as heavyweight, document-driven process. The engagement is at the very beginning, in the Preliminary Phase.\n\nThe architect must establish an Architecture Capability that will be credible to regulators, acceptable to agile delivery teams, and respectful of the existing reference model, without triggering the leadership's resistance to bureaucracy.\n\nHow should the architect approach the Preliminary Phase?",
@@ -3438,6 +3692,7 @@ var pools = {
   },
   {
     "id": "P033",
+    "section": "ADM",
     "correct": 0,
     "refs": "",
     "question": "Sentinel Bank is a bank that is partway through delivering an approved architecture and is governing implementation under an Architecture Contract that commits the delivery team to the mandated enterprise integration pattern. During a compliance review, the architect finds that the delivery team has deviated from that pattern for performance reasons and, in doing so, has introduced undocumented point-to-point coupling between two services. Phases A through F are complete and approved, and the engagement is in Phase G.\n\nThe delivery team is under intense schedule pressure and wants to proceed to go-live imminently, arguing that the deviation works and that revisiting it now will jeopardize the date.\n\nWhat is the best response from the architect?",
@@ -3452,6 +3707,7 @@ var pools = {
   },
   {
     "id": "P034",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "MeridianFreight is a global logistics firm that is a financial services organization whose customer information is duplicated and inconsistent across more than a dozen applications, each holding its own copy with subtly different definitions. This has produced contradictory regulatory and management reports, and a recent audit raised a finding about data quality and ownership. Phases A and B are complete and approved, and the engagement is now in Phase C, addressing the Data Architecture.\n\nThe programme sponsor wants a credible remediation approach that will satisfy the auditors and improve reporting reliability, and has asked the architect specifically how the Data Architecture should address the duplication and inconsistency at its root.\n\nWhich of the following is the best course of action for the architect?",
@@ -3466,6 +3722,7 @@ var pools = {
   },
   {
     "id": "P035",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Delta Foods is a food producer that maintains a well-populated Architecture Repository and Enterprise Continuum that includes a governed, reusable identity and access-management capability, expressed as an Architecture Building Block with a corresponding Solution Building Block that has already been proven in production. A newly formed product team, working at speed, proposes to design and build a bespoke customer-authentication service from scratch; the team is unaware that the governed, reusable asset already exists.\n\nThe product team's lead argues that building their own service will be faster than learning and adopting an existing asset, and the team's delivery manager is reluctant to add any dependency that might slow them down.\n\nWhat should the architect do?",
@@ -3480,6 +3737,7 @@ var pools = {
   },
   {
     "id": "P036",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Astra Manufacturing is a manufacturer that has a single Architecture Board that, by current policy, must approve every architecture-related decision regardless of size. As the volume of change has grown, the board has become a bottleneck: trivial decisions queue for weeks, and, paradoxically, genuinely significant architecture decisions are being rushed through with little scrutiny because of the backlog. Delivery teams are increasingly frustrated and some have begun making decisions quietly without consulting the board at all.\n\nThe sponsor has asked the architect to recommend how governance should be reshaped so that it remains effective without strangling delivery.\n\nWhat should the architect recommend?",
@@ -3494,6 +3752,7 @@ var pools = {
   },
   {
     "id": "P037",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Pinecone Insurance is an insurer that is rationalizing the applications that support a core, end-to-end business process. Several stakeholder groups have each independently proposed a different SaaS product, and on inspection each product covers only part of the overall process while overlapping substantially with the others. Left unmanaged, this would create significant functional overlap, duplicated licence cost, and a tangle of integrations. Phases A and B are complete and approved, and the engagement is in Phase C addressing the Application Architecture.\n\nEach stakeholder group is lobbying for its preferred product and the sponsor is keen to avoid a political battle, but is also worried about overlap and integration cost.\n\nWhat should the architect do?",
@@ -3508,6 +3767,7 @@ var pools = {
   },
   {
     "id": "P038",
+    "section": "ADM",
     "correct": 0,
     "refs": "",
     "question": "Brightside Bank is a retail bank that has a CFO who, having seen previous transformation budgets overrun with little demonstrable benefit, is now challenging the Enterprise Architecture function to show, for each proposed investment, exactly how it ties to measurable business value. The engagement is in Phase B, an Architecture Vision is agreed, and a portfolio of candidate investments is being shaped.\n\nThe CFO has made clear that 'trust us, architecture adds value' will not be accepted, and that funding will follow only those investments with a credible, traceable value case.\n\nHow should the architect respond to the CFO's challenge?",
@@ -3522,6 +3782,7 @@ var pools = {
   },
   {
     "id": "P039",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Orion Media is a media organization that has grown through a series of acquisitions and now operates three regional order-management systems, each with its own data model, release calendar, and operational team. The Board has approved a strategic objective to consolidate onto a single global platform within two years in order to reduce operating cost, improve cross-region reporting, and provide a consistent customer experience. The Enterprise Architecture function has been engaged and an experienced architect has been appointed to lead the engagement. The Preliminary Phase is complete: the Architecture Capability, governance framework, and tailored Architecture Development Method are established, and a Request for Architecture Work has been received from the sponsoring executive.\n\nDuring early Phase A activity, the architect discovers that the three regional operations directors each report against different, partly conflicting performance metrics, and that two of them publicly doubt that a single platform can serve the regulatory and service-level differences of their regions. The sponsoring executive is supportive but is under pressure to present a credible go/no-go recommendation to the Board within a few weeks and has asked the architect to keep the engagement moving quickly.\n\nRecommended by the TOGAF Standard, which of the following describes the best way for the architect to proceed?",
@@ -3536,6 +3797,7 @@ var pools = {
   },
   {
     "id": "P040",
+    "section": "ADM",
     "correct": 0,
     "refs": "",
     "question": "Sentinel Bank is a bank that is a diversified conglomerate made up of several semi-autonomous business units that operate in genuinely different markets, with different regulators, customers, and operating models. Leadership wants the benefits of enterprise architecture — coherence, reuse, and the ability to govern the whole — but a single, uniformly detailed enterprise-wide architecture has already been tried once before and collapsed under its own complexity. The engagement is establishing how architecture work should be organized across the group.\n\nUnit leaders are protective of their autonomy and skeptical of central control, while the group CIO is concerned about duplicated investment and incompatible decisions across units.\n\nWhat should the architect recommend?",
@@ -3550,6 +3812,7 @@ var pools = {
   },
   {
     "id": "P041",
+    "section": "P6",
     "correct": 0,
     "refs": "",
     "question": "Cobalt Bank is a digital bank that has a track record of treating security as something to be added near the end of delivery. On its last two programmes this 'bolt-on' approach caused significant late rework and produced audit findings about controls that were designed in too late to be effective. The organization is now starting a new customer-facing platform and the CISO and sponsor are jointly determined that security and risk be addressed properly from the outset. Phase A is underway.\n\nSome delivery leaders, remembering past friction, assume that 'security from the outset' simply means an earlier version of the same end-of-project review.\n\nHow should the architect ensure security and risk are handled correctly across the engagement?",
@@ -3564,6 +3827,7 @@ var pools = {
   },
   {
     "id": "P042",
+    "section": "ADM",
     "correct": 3,
     "refs": "",
     "question": "NorthBank is a retail bank that has an approved Target Architecture that represents a substantial transformation: the gap between the baseline and the target is large, the full programme is expected to take around eighteen months, and there are significant dependencies between several of the components. The business sponsor has made clear that the organization needs to see early, tangible value rather than waiting until the end of the programme, and the Board will review progress at regular intervals. Phases A through D are complete and approved, and the engagement is now in Phases E and F.\n\nDelivery leaders are debating how to structure the work: some favour delivering everything at once at the end to avoid the complexity of interim states, while others want to grab the single easiest component for a quick win and worry about the rest later.\n\nWhich approach should the architect recommend?",
@@ -3578,6 +3842,7 @@ var pools = {
   },
   {
     "id": "P043",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Cobalt Group is a holding group that is midway through Phase C of an approved engagement when a new regulatory mandate is published that materially affects data retention and lineage. On analysis, the mandate affects not only the in-progress Phase C Data and Application designs but also several deliverables in the Business Architecture that were completed, reviewed, and baselined during Phase B. The engagement uses the central Requirements Management process at the hub of the ADM.\n\nThe delivery team is anxious not to lose time and suggests simply absorbing the new rule into the current Phase C work, on the basis that re-opening Phase B would be disruptive.\n\nWhat is the correct way for the architect to handle the new requirement?",
@@ -3600,9 +3865,30 @@ var exams = {
                  info: 'Real exam: 8 scenario questions, 90 minutes, open book, pass mark 60% (24/40). ' +
                        'The real exam uses graduated scoring (5/3/1/0); this practice test marks only the best answer as correct.'}
 };
+// Sections match the study guide modules; keys are the "section" field in each question pool.
+var sections = {
+  foundation: [
+    {key: '0', name: 'Module 0: Introduction & Core Concepts (Part 0)'},
+    {key: '1', name: 'Module 1: Architecture Development Method (Part 1)'},
+    {key: '2', name: 'Module 2: ADM Techniques (Part 2)'},
+    {key: '3', name: 'Module 3: Applying the ADM (Part 3)'},
+    {key: '4', name: 'Module 4: Architecture Content (Part 4)'},
+    {key: '5', name: 'Module 5: EA Capability & Governance (Part 5)'}
+  ],
+  practitioner: [
+    {key: 'P1',  name: 'P1: Business Architecture Toolkit'},
+    {key: 'P2',  name: 'P2: Establishing, Running & Staffing the EA Practice'},
+    {key: 'P3',  name: 'P3: Agile & Digital Enterprise'},
+    {key: 'P4',  name: 'P4: Architecture Styles & Building Block Selection'},
+    {key: 'P5',  name: 'P5: Information Architecture'},
+    {key: 'P6',  name: 'P6: Risk, Security & Sustainability'},
+    {key: 'P7',  name: 'P7: Reference Models'},
+    {key: 'ADM', name: 'Core ADM scenarios (TOGAF Standard Parts 1\u20135)'}
+  ]
+};
 var LETTERS = ['A', 'B', 'C', 'D'];
 var currentExam = null, quizQuestions = [], currentIndex = 0, correctCount = 0,
-    totalQuestions = 10, answered = false, missed = [], answerMap = [];
+    totalQuestions = 10, answered = false, missed = [], answerMap = [], selectedSections = {};
 
 function el(id) { return document.getElementById(id); }
 function shuffle(a) {
@@ -3617,14 +3903,59 @@ function initSetup() {
   });
 }
 
+function sectionName(examKey, key) {
+  var s = sections[examKey].filter(function (x) { return x.key === key; })[0];
+  return s ? s.name : key;
+}
+function activePool() {
+  return pools[currentExam].filter(function (q) { return selectedSections[q.section]; });
+}
 function selectExam(key) {
   currentExam = key;
-  var ex = exams[key], poolSize = pools[key].length;
+  selectedSections = {};
   Object.keys(exams).forEach(function (k) { el('btn-' + k).setAttribute('aria-pressed', String(k === key)); });
-  el('subtitle').textContent = ex.name + ' (' + ex.code + ') \u2022 ' + poolSize + ' questions in pool';
+  var list = el('sectionList');
+  list.innerHTML = '';
+  sections[key].forEach(function (s) {
+    var n = pools[key].filter(function (q) { return q.section === s.key; }).length;
+    if (!n) return;
+    selectedSections[s.key] = true;
+    var lab = document.createElement('label');
+    lab.className = 'section-item';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = true;
+    cb.value = s.key;
+    cb.onchange = function () { selectedSections[s.key] = cb.checked; updateCount(); };
+    var name = document.createElement('span');
+    name.className = 'section-name';
+    name.textContent = s.name;
+    var count = document.createElement('span');
+    count.className = 'section-count';
+    count.textContent = n + (n === 1 ? ' question' : ' questions');
+    lab.appendChild(cb);
+    lab.appendChild(name);
+    lab.appendChild(count);
+    list.appendChild(lab);
+  });
+  el('countSection').style.display = 'block';
+  updateCount();
+}
+function setAllSections(on) {
+  var boxes = el('sectionList').querySelectorAll('input');
+  for (var i = 0; i < boxes.length; i++) { boxes[i].checked = on; selectedSections[boxes[i].value] = on; }
+  updateCount();
+}
+function updateCount() {
+  var ex = exams[currentExam], poolSize = activePool().length;
+  var all = poolSize === pools[currentExam].length;
+  el('subtitle').textContent = ex.name + ' (' + ex.code + ') \u2022 ' + poolSize + ' questions ' +
+    (all ? 'in pool' : 'in selected sections');
+  el('sectionWarning').style.display = poolSize ? 'none' : 'block';
   el('countHint').textContent = 'The real exam has ' + ex.examSize + ' questions (pass mark ' + ex.passPct + '%). Choose a preset or enter a custom number.';
   var pb = el('presetButtons');
   pb.innerHTML = '';
+  if (!poolSize) return;
   ex.presets.filter(function (n) { return n < poolSize; }).concat([poolSize]).forEach(function (n) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -3635,13 +3966,13 @@ function selectExam(key) {
   });
   var ci = el('customCount');
   ci.max = poolSize;
-  ci.value = ex.examSize;
-  el('countSection').style.display = 'block';
+  ci.value = Math.min(ex.examSize, poolSize);
 }
 
 function startQuiz(count) {
   if (!currentExam) return;
-  var pool = pools[currentExam];
+  var pool = activePool();
+  if (!pool.length) { show('setup'); el('sectionWarning').style.display = 'block'; return; }
   count = Math.max(1, Math.min(count || exams[currentExam].examSize, pool.length));
   totalQuestions = count;
   quizQuestions = shuffle(pool.slice()).slice(0, count);
@@ -3653,7 +3984,7 @@ function startQuiz(count) {
 function showQuestion() {
   var q = quizQuestions[currentIndex];
   answered = false;
-  el('questionId').textContent = exams[currentExam].name + ' \u2022 ' + q.id;
+  el('questionId').textContent = exams[currentExam].name + ' \u2022 ' + q.id + ' \u2022 ' + sectionName(currentExam, q.section);
   el('questionText').textContent = q.question;
   el('questionCounter').textContent = 'Question ' + (currentIndex + 1) + ' of ' + totalQuestions;
   el('scoreTracker').textContent = 'Score: ' + correctCount + '/' + currentIndex;
@@ -3756,7 +4087,7 @@ function showResults() {
   missed.forEach(function (m) {
     var item = document.createElement('div');
     item.className = 'review-item';
-    addLine(item, 'q-id', m.question.id);
+    addLine(item, 'q-id', m.question.id + ' \u2022 ' + sectionName(currentExam, m.question.section));
     addLine(item, 'q-text', m.question.question);
     addLine(item, 'your-answer', 'Your answer: ' + LETTERS[m.answerMap.indexOf(m.selected)] + ' - ' + m.question.answers[m.selected]);
     addLine(item, 'correct-answer', 'Correct: ' + LETTERS[m.answerMap.indexOf(m.question.correct)] + ' - ' + m.question.answers[m.question.correct]);

@@ -38,6 +38,7 @@ Each pool is a JSON array in this format:
 ```json
 {
   "id": "F001",
+  "section": "0",
   "correct": 0,
   "refs": "",
   "question": "Question text",
@@ -48,6 +49,17 @@ Each pool is a JSON array in this format:
 ```
 
 `correct` is the 0-based index into `answers`, and `correct_letter` must match it (0 = A).
+
+`section` places the question in a study guide module, which you can select on the setup screen:
+
+| Pool | `section` values |
+|---|---|
+| Foundation | `0`–`5` = Modules 0–5 (TOGAF Standard Parts 0–5) |
+| Practitioner | `P1`–`P7` = Modules P1–P7 (Series Guide groups); `ADM` = scenarios based on the core Standard rather than a Series Guide |
+
+Section names are defined in `template_app.html` (`sections`). F001–F076 and P001–P027 use their
+study guide module. The adapted questions use the TOGAF Standard Part cited by the source; five Foundation
+questions that cite only a Series Guide (F105, F140, F176 → `1`; F152, F153 → `2`) were placed by topic.
 After editing either pool, rebuild the page:
 
 ```bash

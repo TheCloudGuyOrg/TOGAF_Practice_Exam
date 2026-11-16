@@ -1,6 +1,7 @@
 [
   {
     "id": "P001",
+    "section": "P1",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A regional insurer has started Phase B. Executives want to know \"where should we invest to improve claims customer experience?\" The architecture team has a 120-item list mixing process names (\"Validate Claim Form\"), department names (\"Claims Ops Team B\"), and applications (\"ClaimsPro\"). Stakeholders find it confusing. What is the best next step?",
@@ -15,6 +16,7 @@
   },
   {
     "id": "P002",
+    "section": "P1",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A retailer's CEO announces a shift from store-based sales to a subscription and marketplace model. The EA team is asked to start a new ADM cycle. Stakeholders disagree on what \"the new business\" is. Which approach is best in Phase A?",
@@ -29,6 +31,7 @@
   },
   {
     "id": "P003",
+    "section": "P1",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A public agency wants to understand why requirements for a new citizen-benefits portal keep changing. Workshops so far have produced feature wish-lists from IT. Business owners haven't articulated the problem or outcomes. What is the best recommendation?",
@@ -43,6 +46,7 @@
   },
   {
     "id": "P004",
+    "section": "P1",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A bank's data team proposes jumping directly to a physical data model for a new \"single customer view\". Business stakeholders can't agree on what \"customer\", \"party\", and \"account holder\" mean. What should the architect do first?",
@@ -57,6 +61,7 @@
   },
   {
     "id": "P005",
+    "section": "P1",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A manufacturer has a capability map and value streams. \"Order Fulfilment\" appears in three value streams (B2B orders, e-commerce, spare parts) and is realized very differently in each — different applications and teams. Planners keep double-counting investment. Which is the best technique?",
@@ -71,6 +76,7 @@
   },
   {
     "id": "P006",
+    "section": "P2",
     "correct": 0,
     "refs": "",
     "question": "Scenario: A logistics company appoints a new head of EA. The previous EA team produced detailed models nobody used and was disbanded. The CEO says, \"I want architecture that helps me decide the next three-year investment portfolio.\" What should the leader do first?",
@@ -85,6 +91,7 @@
   },
   {
     "id": "P007",
+    "section": "P2",
     "correct": 1,
     "refs": "",
     "question": "Scenario: Your architecture team routinely gets involved only when projects are about to go live, and is asked to \"sign off compliance\". Projects resent late findings; executives see EA as a blocker. Which diagnosis and remedy is best?",
@@ -99,6 +106,7 @@
   },
   {
     "id": "P008",
+    "section": "P2",
     "correct": 0,
     "refs": "",
     "question": "Scenario: The PMO wants architecture work to be planned and reported like other projects. The architects worry PM overhead will slow them down. What is the best approach?",
@@ -113,6 +121,7 @@
   },
   {
     "id": "P009",
+    "section": "P2",
     "correct": 2,
     "refs": "",
     "question": "Scenario: The CIO asks for evidence the EA practice is improving year on year. You've been asked to propose a measurement approach. Which is best?",
@@ -127,6 +136,7 @@
   },
   {
     "id": "P010",
+    "section": "P2",
     "correct": 3,
     "refs": "",
     "question": "Scenario: An organization is building a federated EA team. It needs to define roles for people working on the enterprise strategy, on business-unit portfolios, and on individual solutions, and to plan training. What is the best approach?",
@@ -141,6 +151,7 @@
   },
   {
     "id": "P011",
+    "section": "P3",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A fintech has 12 product teams working in two-week sprints. Teams duplicate customer onboarding services and integrations are breaking. The CTO fears that \"doing EA\" will slow teams down. What is the best approach?",
@@ -155,6 +166,7 @@
   },
   {
     "id": "P012",
+    "section": "P3",
     "correct": 0,
     "refs": "",
     "question": "Scenario: A five-person start-up is building its first product. An investor-appointed advisor suggests implementing the full TOGAF governance framework with an Architecture Board and repository. Which response is best aligned with TOGAF in the digital enterprise?",
@@ -169,6 +181,7 @@
   },
   {
     "id": "P013",
+    "section": "P3",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A hospital group wants to adopt AI-assisted diagnostics. Clinicians are enthusiastic, but there's no executive sponsor, regulatory constraints are unclear, and IT lacks ML operations skills. What should the architect do?",
@@ -183,6 +196,7 @@
   },
   {
     "id": "P014",
+    "section": "P3",
     "correct": 2,
     "refs": "",
     "question": "Scenario: An EA team wants to deliver the Architecture Vision faster for a new product line. Stakeholders are available only in short bursts. Which approach is best?",
@@ -197,6 +211,7 @@
   },
   {
     "id": "P015",
+    "section": "P4",
     "correct": 1,
     "refs": "",
     "question": "Scenario: An airline plans to break its monolithic booking system into microservices. Two product teams have already started building services with different databases shared across services, and different logging approaches. Operations is struggling. What should the architect do first?",
@@ -211,6 +226,7 @@
   },
   {
     "id": "P016",
+    "section": "P4",
     "correct": 3,
     "refs": "",
     "question": "Scenario: During Phase F for an MSA program, the PMO wants a full, fixed plan listing every microservice to be built over two years. What is the best response?",
@@ -225,6 +241,7 @@
   },
   {
     "id": "P017",
+    "section": "P4",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A bank must deliver (1) a regulatory reporting platform that must work first time, (2) a new mobile feature set in quarterly increments, and (3) a marketing campaign micro-site in two weeks. How should the architect configure building-block selection?",
@@ -239,6 +256,7 @@
   },
   {
     "id": "P018",
+    "section": "P4",
     "correct": 3,
     "refs": "",
     "question": "Scenario: In Phase B for an MSA initiative, architects are designing services around existing application modules (\"CustomerModule\", \"BillingModule\"). What is the best guidance?",
@@ -253,6 +271,7 @@
   },
   {
     "id": "P019",
+    "section": "P5",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A telco has customer data in billing, CRM, and network provisioning systems, with frequent duplicates. Leadership wants a single customer view but cannot tolerate disruption to operational systems this year. Which approach is best?",
@@ -267,6 +286,7 @@
   },
   {
     "id": "P020",
+    "section": "P5",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A data science team spends 60% of its time discovering what data exists and what it means. Different teams define \"active customer\" differently. The CDO asks the architects to help. What should the architects propose?",
@@ -281,6 +301,7 @@
   },
   {
     "id": "P021",
+    "section": "P5",
     "correct": 1,
     "refs": "",
     "question": "Scenario: Five business units each run their own BI stack, copying the same source data into separate stores. Reports disagree and costs are rising. Which approach is best for Phase F?",
@@ -295,6 +316,7 @@
   },
   {
     "id": "P022",
+    "section": "P6",
     "correct": 1,
     "refs": "",
     "question": "Scenario: A retailer's architecture team completed Phases B–D for a new omnichannel platform. Only now has the CISO been invited, and she identifies major data-privacy and access-control gaps, which will delay launch. What should the architecture team change for future cycles?",
@@ -309,6 +331,7 @@
   },
   {
     "id": "P023",
+    "section": "P6",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A bank's board wants to compare investment options for fraud controls based on expected financial loss reduction. Which approach does the guide's ecosystem of standards best support?",
@@ -323,6 +346,7 @@
   },
   {
     "id": "P024",
+    "section": "P6",
     "correct": 3,
     "refs": "",
     "question": "Scenario: An organization commits to halving its digital carbon footprint in five years. The IT strategy team proposes just moving everything to the cloud. What is the best architecture response?",
@@ -337,6 +361,7 @@
   },
   {
     "id": "P025",
+    "section": "P7",
     "correct": 3,
     "refs": "",
     "question": "Scenario: A national government is merging three agencies. Each has its own capability models with different terms. Ministers want a consolidated view of overlaps within six months. What is the best approach?",
@@ -351,6 +376,7 @@
   },
   {
     "id": "P026",
+    "section": "P7",
     "correct": 2,
     "refs": "",
     "question": "Scenario: A mid-sized manufacturer says, \"We've digitized — all our forms are PDFs now — so we're a digital enterprise.\" The board wants to know what else is needed. What is the best architect response?",
@@ -365,6 +391,7 @@
   },
   {
     "id": "P027",
+    "section": "P7",
     "correct": 1,
     "refs": "",
     "question": "Scenario: An architecture team copies an industry reference model verbatim into its repository as its Target Business Architecture. What is the main problem, and the best fix?",
@@ -379,6 +406,7 @@
   },
   {
     "id": "P028",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Granite Bank is a commercial bank that is under pressure from its CIO to reduce the cost and operational risk created by a sprawl of inconsistent technologies that have accumulated across autonomous delivery teams. At the same time, the CIO is adamant that the organization must remain able to adopt promising new technologies quickly, because innovation is a competitive differentiator. Phases A through C are complete and approved, and the engagement is in Phase D, developing the Technology Architecture.\n\nSome delivery teams fear that standardization will be used to forbid any new technology, while infrastructure leaders fear that unrestricted choice will keep costs and risk high. The architect must reconcile these positions in the Technology Architecture.\n\nWhat is the most appropriate way for the architect to proceed?",
@@ -393,6 +421,7 @@
   },
   {
     "id": "P029",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Cobalt Energy is an energy utility that has been operating its current architecture stably for some time since go-live, with Phase H change management in place to monitor it. The executive team now decides to enter an entirely new, heavily regulated product line that the current architecture was never designed to support: it brings new compliance obligations, new external partners, new data, and new end-to-end processes. A change request capturing this decision has been submitted to the Architecture Board.\n\nSome board members want to treat it as a routine change to be absorbed into business-as-usual maintenance, while the sponsor wants clarity on what governance path the change should follow.\n\nHow should the architect advise the Architecture Board to handle this change?",
@@ -407,6 +436,7 @@
   },
   {
     "id": "P030",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Aurora Group is a diversified conglomerate that is undertaking a major transformation of a core regulated service. A key external regulator has signalled, informally, that it is concerned the transformation could inadvertently weaken several controls on which its supervision depends. The sponsoring executive, conscious of competitive pressure, is anxious to move quickly and is inclined to treat the regulator as a downstream approval rather than an active stakeholder. The engagement is in Phase A.\n\nThe architect judges that the regulator's concerns, if not addressed early, could later force expensive redesign or even block go-live.\n\nWhat is the best way for the architect to handle the regulator?",
@@ -421,6 +451,7 @@
   },
   {
     "id": "P031",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Vertex Pharma is a pharmaceutical company that has set a strategic goal to become the most responsive provider in its market, but its leadership team is presenting the Enterprise Architecture function with a long and growing list of proposed technology projects. The Preliminary Phase and Phase A are complete, an Architecture Vision has been agreed and approved, and the engagement has now entered Phase B. There is, however, no shared, structured view of which business capabilities are weak, which capabilities most directly enable the strategic goal, or how the proposed projects relate to one another.\n\nThe sponsor is keen to show early momentum and several executives are lobbying for their preferred projects to be funded first. The architect is concerned that funding projects in this way, without a capability view, will spread investment thinly and fail to move the strategic goal.\n\nAccording to TOGAF best practice for Phase B, what should the architect do?",
@@ -435,6 +466,7 @@
   },
   {
     "id": "P032",
+    "section": "ADM",
     "correct": 3,
     "refs": "",
     "question": "Helix Robotics is an industrial robotics company that is a highly regulated organization adopting the TOGAF Standard for Enterprise Architecture for the first time. It delivers software through autonomous agile teams, already mandates an industry reference model for parts of its domain, and has a leadership team that is openly wary of anything it perceives as heavyweight, document-driven process. The engagement is at the very beginning, in the Preliminary Phase.\n\nThe architect must establish an Architecture Capability that will be credible to regulators, acceptable to agile delivery teams, and respectful of the existing reference model, without triggering the leadership's resistance to bureaucracy.\n\nHow should the architect approach the Preliminary Phase?",
@@ -449,6 +481,7 @@
   },
   {
     "id": "P033",
+    "section": "ADM",
     "correct": 0,
     "refs": "",
     "question": "Sentinel Bank is a bank that is partway through delivering an approved architecture and is governing implementation under an Architecture Contract that commits the delivery team to the mandated enterprise integration pattern. During a compliance review, the architect finds that the delivery team has deviated from that pattern for performance reasons and, in doing so, has introduced undocumented point-to-point coupling between two services. Phases A through F are complete and approved, and the engagement is in Phase G.\n\nThe delivery team is under intense schedule pressure and wants to proceed to go-live imminently, arguing that the deviation works and that revisiting it now will jeopardize the date.\n\nWhat is the best response from the architect?",
@@ -463,6 +496,7 @@
   },
   {
     "id": "P034",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "MeridianFreight is a global logistics firm that is a financial services organization whose customer information is duplicated and inconsistent across more than a dozen applications, each holding its own copy with subtly different definitions. This has produced contradictory regulatory and management reports, and a recent audit raised a finding about data quality and ownership. Phases A and B are complete and approved, and the engagement is now in Phase C, addressing the Data Architecture.\n\nThe programme sponsor wants a credible remediation approach that will satisfy the auditors and improve reporting reliability, and has asked the architect specifically how the Data Architecture should address the duplication and inconsistency at its root.\n\nWhich of the following is the best course of action for the architect?",
@@ -477,6 +511,7 @@
   },
   {
     "id": "P035",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Delta Foods is a food producer that maintains a well-populated Architecture Repository and Enterprise Continuum that includes a governed, reusable identity and access-management capability, expressed as an Architecture Building Block with a corresponding Solution Building Block that has already been proven in production. A newly formed product team, working at speed, proposes to design and build a bespoke customer-authentication service from scratch; the team is unaware that the governed, reusable asset already exists.\n\nThe product team's lead argues that building their own service will be faster than learning and adopting an existing asset, and the team's delivery manager is reluctant to add any dependency that might slow them down.\n\nWhat should the architect do?",
@@ -491,6 +526,7 @@
   },
   {
     "id": "P036",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Astra Manufacturing is a manufacturer that has a single Architecture Board that, by current policy, must approve every architecture-related decision regardless of size. As the volume of change has grown, the board has become a bottleneck: trivial decisions queue for weeks, and, paradoxically, genuinely significant architecture decisions are being rushed through with little scrutiny because of the backlog. Delivery teams are increasingly frustrated and some have begun making decisions quietly without consulting the board at all.\n\nThe sponsor has asked the architect to recommend how governance should be reshaped so that it remains effective without strangling delivery.\n\nWhat should the architect recommend?",
@@ -505,6 +541,7 @@
   },
   {
     "id": "P037",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Pinecone Insurance is an insurer that is rationalizing the applications that support a core, end-to-end business process. Several stakeholder groups have each independently proposed a different SaaS product, and on inspection each product covers only part of the overall process while overlapping substantially with the others. Left unmanaged, this would create significant functional overlap, duplicated licence cost, and a tangle of integrations. Phases A and B are complete and approved, and the engagement is in Phase C addressing the Application Architecture.\n\nEach stakeholder group is lobbying for its preferred product and the sponsor is keen to avoid a political battle, but is also worried about overlap and integration cost.\n\nWhat should the architect do?",
@@ -519,6 +556,7 @@
   },
   {
     "id": "P038",
+    "section": "ADM",
     "correct": 0,
     "refs": "",
     "question": "Brightside Bank is a retail bank that has a CFO who, having seen previous transformation budgets overrun with little demonstrable benefit, is now challenging the Enterprise Architecture function to show, for each proposed investment, exactly how it ties to measurable business value. The engagement is in Phase B, an Architecture Vision is agreed, and a portfolio of candidate investments is being shaped.\n\nThe CFO has made clear that 'trust us, architecture adds value' will not be accepted, and that funding will follow only those investments with a credible, traceable value case.\n\nHow should the architect respond to the CFO's challenge?",
@@ -533,6 +571,7 @@
   },
   {
     "id": "P039",
+    "section": "ADM",
     "correct": 1,
     "refs": "",
     "question": "Orion Media is a media organization that has grown through a series of acquisitions and now operates three regional order-management systems, each with its own data model, release calendar, and operational team. The Board has approved a strategic objective to consolidate onto a single global platform within two years in order to reduce operating cost, improve cross-region reporting, and provide a consistent customer experience. The Enterprise Architecture function has been engaged and an experienced architect has been appointed to lead the engagement. The Preliminary Phase is complete: the Architecture Capability, governance framework, and tailored Architecture Development Method are established, and a Request for Architecture Work has been received from the sponsoring executive.\n\nDuring early Phase A activity, the architect discovers that the three regional operations directors each report against different, partly conflicting performance metrics, and that two of them publicly doubt that a single platform can serve the regulatory and service-level differences of their regions. The sponsoring executive is supportive but is under pressure to present a credible go/no-go recommendation to the Board within a few weeks and has asked the architect to keep the engagement moving quickly.\n\nRecommended by the TOGAF Standard, which of the following describes the best way for the architect to proceed?",
@@ -547,6 +586,7 @@
   },
   {
     "id": "P040",
+    "section": "ADM",
     "correct": 0,
     "refs": "",
     "question": "Sentinel Bank is a bank that is a diversified conglomerate made up of several semi-autonomous business units that operate in genuinely different markets, with different regulators, customers, and operating models. Leadership wants the benefits of enterprise architecture — coherence, reuse, and the ability to govern the whole — but a single, uniformly detailed enterprise-wide architecture has already been tried once before and collapsed under its own complexity. The engagement is establishing how architecture work should be organized across the group.\n\nUnit leaders are protective of their autonomy and skeptical of central control, while the group CIO is concerned about duplicated investment and incompatible decisions across units.\n\nWhat should the architect recommend?",
@@ -561,6 +601,7 @@
   },
   {
     "id": "P041",
+    "section": "P6",
     "correct": 0,
     "refs": "",
     "question": "Cobalt Bank is a digital bank that has a track record of treating security as something to be added near the end of delivery. On its last two programmes this 'bolt-on' approach caused significant late rework and produced audit findings about controls that were designed in too late to be effective. The organization is now starting a new customer-facing platform and the CISO and sponsor are jointly determined that security and risk be addressed properly from the outset. Phase A is underway.\n\nSome delivery leaders, remembering past friction, assume that 'security from the outset' simply means an earlier version of the same end-of-project review.\n\nHow should the architect ensure security and risk are handled correctly across the engagement?",
@@ -575,6 +616,7 @@
   },
   {
     "id": "P042",
+    "section": "ADM",
     "correct": 3,
     "refs": "",
     "question": "NorthBank is a retail bank that has an approved Target Architecture that represents a substantial transformation: the gap between the baseline and the target is large, the full programme is expected to take around eighteen months, and there are significant dependencies between several of the components. The business sponsor has made clear that the organization needs to see early, tangible value rather than waiting until the end of the programme, and the Board will review progress at regular intervals. Phases A through D are complete and approved, and the engagement is now in Phases E and F.\n\nDelivery leaders are debating how to structure the work: some favour delivering everything at once at the end to avoid the complexity of interim states, while others want to grab the single easiest component for a quick win and worry about the rest later.\n\nWhich approach should the architect recommend?",
@@ -589,6 +631,7 @@
   },
   {
     "id": "P043",
+    "section": "ADM",
     "correct": 2,
     "refs": "",
     "question": "Cobalt Group is a holding group that is midway through Phase C of an approved engagement when a new regulatory mandate is published that materially affects data retention and lineage. On analysis, the mandate affects not only the in-progress Phase C Data and Application designs but also several deliverables in the Business Architecture that were completed, reviewed, and baselined during Phase B. The engagement uses the central Requirements Management process at the hub of the ADM.\n\nThe delivery team is anxious not to lose time and suggests simply absorbing the new rule into the current Phase C work, on the basis that re-opening Phase B would be disruptive.\n\nWhat is the correct way for the architect to handle the new requirement?",
