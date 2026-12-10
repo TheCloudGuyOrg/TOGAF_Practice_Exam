@@ -8,9 +8,9 @@ get instant feedback plus a review of every missed question at the end.
 
 Open `index.html` in any modern browser. No server, install, or network connection is needed.
 
-The exam is also published with GitLab Pages (behind Midway) on every push to `main`; see
-Deploy → Pages in this project for the URL. `.gitlab-ci.yml` copies the committed `index.html`,
-so run `./build.sh` and commit before pushing question changes.
+The exam is also published on the Projects page of [www.thecloudguy.org](https://www.thecloudguy.org).
+That site uses the committed `index.html`, so run `./build.sh` and commit before pushing question
+changes.
 
 | Exam | Questions in pool | Real exam format | Pass mark |
 |---|---|---|---|
